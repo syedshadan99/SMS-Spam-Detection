@@ -1,1 +1,16 @@
-\section{Ethics}
+\section{Ethical Considerations}
+\label{sec:ethics}
+
+Automated SMS filtering operates on personal communications that often contain financial, identity, and location details. Building and deploying an SMS spam detector therefore requires careful safeguards across privacy, safety, bias, and misuse, considered here in both the global and Pakistani context.
+
+\subsection{Privacy and Anonymisation}
+Short messages frequently include mobile phone numbers, web links, email addresses, bank account references, and national identity numbers (such as Pakistan's 13-digit CNIC). Exposing raw messages in public code repositories or reports risks leaking personal data. To prevent this, our repository strictly isolates unedited team-collected messages inside a git-ignored private folder, while shared datasets contain only anonymised text. Automated preprocessing masks phone numbers, URLs, email addresses, and long numeric identifiers using standard placeholders (\texttt{<PHONE>}, \texttt{<URL>}, \texttt{<EMAIL>}, and \texttt{<ID>}), and a second team member manually reviews every local message to verify that personal names and sensitive references have been removed. Furthermore, the interactive demo processes entered text in memory only and does not log or store user submissions.
+
+\subsection{False Positives and Safety}
+In SMS filtering, false positives---legitimate messages wrongly labelled as spam---carry a much higher real-world cost than occasional false negatives. Globally and especially in Pakistan, critical notifications arrive via SMS, including one-time passwords (OTPs), banking and mobile-wallet alerts (such as JazzCash, Easypaisa, and commercial bank transfers), courier delivery updates, and university announcements. Blocking or deleting such messages automatically could cause missed financial alerts or locked accounts. Accordingly, this system is designed strictly as a decision-support tool: it highlights suspicious messages without auto-blocking or deleting anything, evaluates legitimate alert-style text separately through a dedicated tricky-messages test set, and presents its output as a model spam score rather than a guaranteed probability.
+
+\subsection{Bias and Domain Shift}
+Public benchmarks such as the UCI SMS Spam Collection~\cite{almeida2011uci} consist primarily of English messages collected outside South Asia. Applying a model trained solely on that corpus to Pakistani mobile traffic introduces domain and linguistic bias: legitimate local banking terminology, Roman Urdu words, and code-switched English--Urdu phrasing may be underrepresented or misread as suspicious tokens. Because our locally collected holdout set is small, we report whole-number error counts alongside rates and avoid making overstated generalisation claims across all regional dialects or carriers.
+
+\subsection{Misuse, Transparency, and Academic Integrity}
+Spam classifiers can be abused if malicious senders probe token weights to craft evasive scams, or if users treat automated scores as infallible proof. To support transparent human review, our ``Why?'' explanation panel displays the specific words in a message that pushed the prediction toward spam or ham rather than acting as a black box. Finally, all external datasets and software libraries are cited explicitly, and any use of AI coding assistance is recorded transparently in the project's AI-use declaration.
