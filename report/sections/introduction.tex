@@ -1,1 +1,13 @@
 \section{Introduction}
+
+Short Message Service (SMS) remains a primary communication channel for banks, delivery services, and government agencies. Because SMS messages are short, informal, and often lack rich sender metadata, users are frequently targeted by fraudulent messages offering fake prizes, urgent account warnings, or malicious links. At the same time, legitimate messages such as bank transaction alerts, one-time passwords (OTPs), and parcel notifications often share surface features with spam, including numbers, currency symbols, and urgent phrasing. Falsely flagging a legitimate alert as spam can cause a user to miss a critical security or financial notification.
+
+Standard public datasets such as the UCI SMS Spam Collection~\cite{almeida2011uci} provide a strong foundation for English SMS classification, but models trained only on global English data can struggle with local Pakistani spam patterns, mixed English and Roman-Urdu messages, and region-specific legitimate alerts. Moreover, SMS datasets are naturally imbalanced toward normal (\emph{ham}) messages, making overall accuracy misleading on its own. Precision, recall, F1 score, and false-positive counts on the spam class are therefore essential for fair evaluation.
+
+In this work, we build an end-to-end SMS spam detection system for decision support rather than automatic blocking. Our main contributions are:
+\begin{itemize}
+    \item An anonymisation and cleaning pipeline comparing a simple text cleaner against an SMS-aware cleaner that preserves structural tokens such as \texttt{<PHONE>}, \texttt{<URL>}, \texttt{<EMAIL>}, \texttt{<ID>}, \texttt{<NUM>}, and currency markers.
+    \item A from-scratch Multinomial Naive Bayes classifier with Laplace smoothing~\cite{mccallum1998naivebayes} implemented using NumPy~\cite{harris2020numpy} and SciPy~\cite{virtanen2020scipy}, verified against Scikit-learn~\cite{pedregosa2011scikit}.
+    \item Controlled experiments comparing feature representations (Bag-of-Words vs.\ TF-IDF), class-imbalance handling, UCI-only vs.\ UCI plus local training data, and tricky legitimate messages.
+    \item An interactive Streamlit demo with a token-level ``Why?'' panel that highlights which words pushed a message toward spam or ham, paired with ethical safeguards for privacy and human-in-the-loop use.
+\end{itemize}

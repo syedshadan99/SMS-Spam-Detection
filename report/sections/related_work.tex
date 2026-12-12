@@ -1,1 +1,9 @@
 \section{Related Work}
+
+Early SMS spam filtering studies showed that classical text classification methods perform strongly on short mobile messages when paired with appropriate tokenisation. Almeida et al.~\cite{almeida2011uci} introduced the UCI SMS Spam Collection of 5,574 labelled English messages and demonstrated that Support Vector Machines and probabilistic classifiers achieve strong baselines on Bag-of-Words representations.
+
+Multinomial Naive Bayes remains a standard baseline for text classification due to its simplicity, speed, and interpretability. McCallum and Nigam~\cite{mccallum1998naivebayes} analysed the multinomial and multi-variate Bernoulli event models for Naive Bayes, showing that accounting for word frequency with Laplace smoothing improves text classification accuracy while keeping the model easy to inspect via per-token log-likelihood ratios.
+
+Linear discriminative models such as Logistic Regression over TF-IDF features, implemented in libraries like Scikit-learn~\cite{pedregosa2011scikit}, are widely used alongside Naive Bayes because they can incorporate class-weighting schemes to address class imbalance. More recently, compact transformer models such as DistilBERT~\cite{sanh2019distilbert} have been applied to short-text classification, offering contextual representations at higher computational cost and lower token-level transparency.
+
+In contrast to black-box approaches, our project emphasises reproducibility, strict separation between training and holdout splits using Pandas~\cite{mckinney2010pandas} and fixed random seeds, local Pakistani and Roman-Urdu coverage, and transparent token-level explanations suitable for decision support.
