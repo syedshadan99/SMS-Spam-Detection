@@ -1,1 +1,13 @@
-\section{Conclusion}
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+This project designed and implemented an end-to-end SMS spam detection pipeline tailored for both standard benchmark messages and local Pakistani SMS traffic. At its core is a from-scratch Multinomial Naive Bayes classifier with Laplace smoothing, implemented using NumPy~\cite{harris2020numpy} and SciPy~\cite{virtanen2020scipy} and verified against Scikit-learn~\cite{pedregosa2011scikit}. Alongside clean train/validation/test separation without data leakage, the pipeline compares simple and SMS-aware text normalisation, Bag-of-Words and TF-IDF representations, class-imbalance treatments, and Logistic Regression baselines, while pairing predictions with token-level explanations in an interactive Streamlit interface.
+
+Evaluation focuses on spam precision, recall, F1, macro F1, and false-positive counts rather than accuracy alone, reflecting the practical reality that misclassifying legitimate OTPs, banking alerts, and delivery notifications is far costlier than letting occasional spam through. Testing separately on anonymised local messages and tricky normal alerts highlights the limitations of relying solely on English benchmark data when serving Pakistani users.
+
+Future work can extend this system in three main directions:
+\begin{enumerate}
+    \item \textbf{Expanded Local and Roman-Urdu Corpus:} Collecting a larger, ethically anonymised dataset covering diverse Pakistani carriers, regional phrasing, and Roman-Urdu scam templates would reduce domain shift and strengthen statistical confidence.
+    \item \textbf{Contextual Language Models:} Evaluating lightweight pretrained transformers such as DistilBERT~\cite{sanh2019distilbert} under the same leakage-free split protocol can quantify how contextual embeddings perform on code-switched messages relative to linear bag-of-tokens baselines.
+    \item \textbf{Calibrated Risk Warnings:} Investigating user-adjustable decision thresholds and multi-tier caution labels (such as flagging uncertain OTPs for manual review) would further lower false-positive risk in real-world deployments.
+\end{enumerate}
