@@ -1,1 +1,23 @@
-\section{Contributions}
+\section{Member Contributions and AI-Use Declaration}
+\label{sec:contributions}
+
+This project was organised across four team members under a single-owner-per-file workflow defined in \texttt{MASTER\_ARCHITECTURE.md}. Table~\ref{tab:contributions} summarises each member's implemented modules and report responsibilities based on the repository commit history (pull requests merged up to PR~\#4).
+
+\begin{table}[h]
+\centering
+\caption{Team Member Contributions (Observed Through PR~\#4)}
+\label{tab:contributions}
+\begin{tabular}{p{1.6cm} p{2.0cm} p{4.0cm}}
+\toprule
+\textbf{Member} & \textbf{Role / Focus} & \textbf{Implemented Deliverables} \\
+\midrule
+Shadan & Team Lead, Core NB \& Explainability & Repo scaffold, \texttt{config.py}, \texttt{results\_io.py}, scratch \texttt{MultinomialNaiveBayes}, \texttt{token\_evidence.py}, \texttt{why\_panel.py}, \texttt{freeze\_final\_model.py}, \texttt{e1\_e2\_uci\_vs\_local.py}, \texttt{references.bib}, Ethics, Conclusion, Contributions; also integrated core dependency modules in PR~\#4. \\
+Ali Imran & Privacy, Cleaners, Metrics \& Intro & \texttt{privacy.py}, \texttt{simple\_cleaner.py}, \texttt{sms\_cleaner.py}, \texttt{metrics.py}, unit tests (\texttt{test\_privacy.py}, \texttt{test\_cleaners.py}, \texttt{test\_metrics.py}), Abstract, Introduction, Related Work (PR~\#2); assigned BoW vs.\ TF-IDF and spammy-word experiments and Compare tab. \\
+Ayan & Data, Baselines, Demo & Assigned local data merge, E3 baseline comparison, Streamlit main app, Dataset/Methodology report sections, final README, and slides (core UCI loader, vectoriser, baselines, and model I/O merged via PR~\#4). \\
+Azeem & Splits, Imbalance \& Tricky Eval & Assigned manual anonymisation review, \texttt{tricky\_messages.csv}, E4/E7 experiments, Safety/About panels, and Results section (splits, imbalance helpers, and NB/split tests merged via PR~\#4). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{AI-Use Declaration.} In accordance with course academic integrity guidelines, AI coding assistance was used by Shadan for drafting architecture documentation, implementing and testing assigned Python modules, formatting/anonymising local SMS rows, and drafting IEEE \LaTeX{} sections, with all code reviewed and verified through automated tests. Full member-level AI-use records are maintained in \texttt{docs/ai\_use\_declaration.md} and will be finalised once all remaining pull requests are merged.
+
