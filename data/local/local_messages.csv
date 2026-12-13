@@ -1,1 +1,16 @@
 id,text,label,source,language
+azeem_01,"Congratulations! You have been selected for a Rs. 25,000 cash grant under the Government Support Program. Call [PHONE] immediately to claim.",spam,azeem,en
+azeem_02,"URGENT: Your bank account will be suspended today. Update your biometric verification and PIN now at [URL] to avoid blocking.",spam,azeem,en
+azeem_03,"You have won Rs. 50,000 in the Jeeto Pakistan lucky draw! Send your CNIC and address on WhatsApp [PHONE] to receive your prize.",spam,azeem,en
+azeem_04,"Earn Rs. 5,000 daily working from home using your mobile phone! No experience required. Contact [PHONE] for details.",spam,azeem,en
+azeem_05,"JazzCash Loan Offer: An instant loan of Rs. 15,000 has been approved for your number. Click [URL] to transfer funds now.",spam,azeem,en
+azeem_06,"FREE 50GB 4G Internet for 30 days! Dial *999# or visit [URL] to activate this limited-time offer.",spam,azeem,en
+azeem_07,"Your international parcel is held at Pakistan Customs. Pay Rs. 1,500 clearance fee via [URL] within 24 hours.",spam,azeem,en
+azeem_08,"EasyPaisa Lucky Winner! Your mobile number won Rs. 20,000 in our monthly draw. Call helpline [PHONE] to claim.",spam,azeem,en
+azeem_09,"Need urgent cash without any documents? Get up to Rs. 50,000 approved in 5 minutes. Download our app here: [URL]",spam,azeem,en
+azeem_10,"Affordable Housing Scheme Islamabad! Book your residential plot on easy monthly installments of Rs. 5,000. Call [PHONE] now.",spam,azeem,en
+azeem_11,"Hey, what time are we heading to university tomorrow? Let me know so we can go together.",ham,azeem,en
+azeem_12,"Mom asked me to remind you to pick up yogurt and bread on your way back home.",ham,azeem,en
+azeem_13,"Hi [NAME], are we still meeting at 5 PM today for the group project discussion?",ham,azeem,en
+azeem_14,"Please send me today's lecture notes on WhatsApp, we have a quiz tomorrow morning.",ham,azeem,en
+azeem_15,"I have reached home safely. I will call you after having dinner.",ham,azeem,en
