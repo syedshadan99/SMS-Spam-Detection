@@ -1,16 +1,31 @@
 id,text,label,source,language
 azeem_01,"Congratulations! You have been selected for a Rs. 25,000 cash grant under the Government Support Program. Call [PHONE] immediately to claim.",spam,azeem,en
-azeem_02,"URGENT: Your bank account will be suspended today. Update your biometric verification and PIN now at [URL] to avoid blocking.",spam,azeem,en
+azeem_02,URGENT: Your bank account will be suspended today. Update your biometric verification and PIN now at [URL] to avoid blocking.,spam,azeem,en
 azeem_03,"You have won Rs. 50,000 in the Jeeto Pakistan lucky draw! Send your CNIC and address on WhatsApp [PHONE] to receive your prize.",spam,azeem,en
 azeem_04,"Earn Rs. 5,000 daily working from home using your mobile phone! No experience required. Contact [PHONE] for details.",spam,azeem,en
 azeem_05,"JazzCash Loan Offer: An instant loan of Rs. 15,000 has been approved for your number. Click [URL] to transfer funds now.",spam,azeem,en
-azeem_06,"FREE 50GB 4G Internet for 30 days! Dial *999# or visit [URL] to activate this limited-time offer.",spam,azeem,en
+azeem_06,FREE 50GB 4G Internet for 30 days! Dial *999# or visit [URL] to activate this limited-time offer.,spam,azeem,en
 azeem_07,"Your international parcel is held at Pakistan Customs. Pay Rs. 1,500 clearance fee via [URL] within 24 hours.",spam,azeem,en
 azeem_08,"EasyPaisa Lucky Winner! Your mobile number won Rs. 20,000 in our monthly draw. Call helpline [PHONE] to claim.",spam,azeem,en
 azeem_09,"Need urgent cash without any documents? Get up to Rs. 50,000 approved in 5 minutes. Download our app here: [URL]",spam,azeem,en
 azeem_10,"Affordable Housing Scheme Islamabad! Book your residential plot on easy monthly installments of Rs. 5,000. Call [PHONE] now.",spam,azeem,en
 azeem_11,"Hey, what time are we heading to university tomorrow? Let me know so we can go together.",ham,azeem,en
-azeem_12,"Mom asked me to remind you to pick up yogurt and bread on your way back home.",ham,azeem,en
+azeem_12,Mom asked me to remind you to pick up yogurt and bread on your way back home.,ham,azeem,en
 azeem_13,"Hi [NAME], are we still meeting at 5 PM today for the group project discussion?",ham,azeem,en
 azeem_14,"Please send me today's lecture notes on WhatsApp, we have a quiz tomorrow morning.",ham,azeem,en
-azeem_15,"I have reached home safely. I will call you after having dinner.",ham,azeem,en
+azeem_15,I have reached home safely. I will call you after having dinner.,ham,azeem,en
+ali_01,"Mubarak ho! Aap ka JazzCash account Rs. 30,000 ke inaam ke liye select hua hai. Apna CNIC aur PIN <PHONE> par bhejein.",spam,ali,roman_ur
+ali_02,URGENT: Your Meezan Bank ATM card has been blocked due to incomplete biometric verification. Visit <URL> immediately.,spam,ali,en
+ali_03,"BISP Ehsaas Program: Aap ke Rs. 25,000 ki qist jari ho gayi hai. Abhi <PHONE> par call kar ke tasdeeq karein.",spam,ali,roman_ur
+ali_04,FREE 100GB Zong 4G data for 30 days! Dial *786# or open <URL> before midnight to activate.,spam,ali,en
+ali_05,"EasyPaisa Loan Alert: Get Rs. 20,000 instant cash loan in 3 minutes with zero paperwork. Apply now at <URL>.",spam,ali,en
+ali_06,"Aap ka number lucky draw mein Rs. 50,000 jeet chuka hai! Prize claim karne ke liye <PHONE> par WhatsApp karein.",spam,ali,mixed
+ali_07,Pakistan Post: Your parcel could not be delivered due to unpaid Rs. 950 customs fee. Pay online at <URL>.,spam,ali,en
+ali_08,"Ghar baithe rozana Rs. 4,000 kamayein! Sirf mobile use karein, koi experience zaroori nahi. Contact <PHONE>.",spam,ali,roman_ur
+ali_09,"Sasta Plot Scheme Rawalpindi! 5 Marla plot sirf Rs. 8,000 mahana qist par. Booking ke liye <PHONE> par rabta karein.",spam,ali,mixed
+ali_10,FINAL NOTICE: Your electricity meter will be disconnected today due to overdue bill. Pay immediately via <URL>.,spam,ali,en
+ali_11,"Bhai aaj 3 baje lab ke bahar milte hain, assignment submit karni hai.",ham,ali,roman_ur
+ali_12,Can you bring the AI lab printout when you come to university tomorrow morning?,ham,ali,en
+ali_13,Ammi keh rahi hain wapsi par doodh aur roti lete aana.,ham,ali,roman_ur
+ali_14,Class has been shifted from room 204 to CS Lab 3 at 11:30 AM today.,ham,ali,en
+ali_15,"Main ghar pohanch gaya hoon, shaam ko call karta hoon.",ham,ali,roman_ur
