@@ -1,1 +1,16 @@
-\section{Methodology}
+\section{Methodology and Implementation}
+\label{sec:methodology}
+
+\subsection{Text Cleaning and Feature Extraction}
+We compare two deterministic tokenisers fitted exclusively on training text:
+\begin{itemize}
+    \item \textbf{Simple Cleaner (\texttt{clean\_simple}):} Lowercases text, strips symbols and digits, and splits into alphabetic tokens.
+    \item \textbf{SMS-Aware Cleaner (\texttt{clean\_sms}):} Lowercases text while preserving anonymisation placeholders (\texttt{<PHONE>}, \texttt{<URL>}, \texttt{<EMAIL>}, \texttt{<ID>}), mapping numeric runs to \texttt{<NUM>}, retaining currency markers (\texttt{rs}, \texttt{\$}, \texttt{\pounds}), and avoiding unconditional stop-word removal so OTP structures remain intact.
+\end{itemize}
+Cleaned tokens feed unigram Bag-of-Words (\texttt{CountVectorizer}) or TF-IDF (\texttt{TfidfVectorizer}) matrices with \texttt{min\_df=1}.
+
+\subsection{Models and Class Imbalance}
+Our primary model is a from-scratch \textbf{Multinomial Naive Bayes} classifier implemented with NumPy~\cite{harris2020numpy} and SciPy~\cite{virtanen2020scipy} using Laplace smoothing ($\alpha = 1.0$)~\cite{mccallum1998naivebayes}, log-space scoring, and log-sum-exp probability normalisation. We compare it against Scikit-learn~\cite{pedregosa2011scikit} \texttt{MultinomialNB} and \texttt{LogisticRegression} (\texttt{max\_iter=1000}, fixed seed). To handle class imbalance on training splits only, we evaluate baseline (no modification), \texttt{class\_weight="balanced"} (for Logistic Regression), and random minority oversampling.
+
+\subsection{Model Selection, Explainability, and Metrics}
+Final model selection uses validation data (\texttt{uci\_val}) only, prioritising spam F1 together with spam precision, false-positive count, and interpretability. For each prediction, \texttt{explain\_message} extracts per-token log-odds contributions $\text{count}(w,x)[\log P(w|\text{spam}) - \log P(w|\text{ham})]$ (or coefficient weights for Logistic Regression) and presents the top spam- and ham-pushing words in the Streamlit ``Why?'' panel. All experiments report precision, recall, F1, macro F1, and confusion-matrix counts (\texttt{FP}, \texttt{FN}).

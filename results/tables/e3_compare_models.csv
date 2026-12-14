@@ -1,0 +1,4 @@
+experiment,split,cleaner,features,model,imbalance,n_ham,n_spam,precision,recall,f1,macro_f1,fp,fn,seconds
+e3_compare_models,uci_val,sms,tfidf,scratch_nb,none,677,97,1.0,0.6804,0.8098,0.8937,0,31,0.0037
+e3_compare_models,uci_val,sms,tfidf,sklearn_nb,none,677,97,1.0,0.6804,0.8098,0.8937,0,31,0.0043
+e3_compare_models,uci_val,sms,tfidf,logreg,none,677,97,0.975,0.8041,0.8814,0.933,2,19,0.0359

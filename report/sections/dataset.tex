@@ -1,1 +1,18 @@
-\section{Dataset}
+\section{Dataset and Preprocessing}
+\label{sec:dataset}
+
+Our system combines a public English benchmark with locally collected Pakistani messages and a separate set of legitimate alert-style messages. Every dataset uses the shared schema \texttt{(id, text, label, source, language)}, where \texttt{id} is a short SHA-256 hash of the normalised message text.
+
+\subsection{UCI SMS Spam Collection}
+We use the UCI SMS Spam Collection~\cite{almeida2011uci}, which contains 5,574 raw English SMS messages (4,827 \emph{ham}, 747 \emph{spam}). After whitespace normalisation and exact-duplicate removal (415 duplicate rows removed, with 0 missing or conflicting-label rows), 5,159 unique messages remain: 4,517 \emph{ham} (87.56\%) and 642 \emph{spam} (12.44\%).
+
+\subsection{Local Pakistani and Tricky Messages}
+Because global English datasets do not capture Pakistani mobile scams, JazzCash/Easypaisa phrasing, or Roman-Urdu traffic, team members collected anonymised local messages across English, Roman Urdu, and mixed-language text. Raw private files remain outside version control, and automated anonymisation replaces phone numbers, URLs, emails, and long numeric IDs with \texttt{<PHONE>}, \texttt{<URL>}, \texttt{<EMAIL>}, and \texttt{<ID>} before manual second-member verification. In total, the shared local corpus contains 60 messages (40 \emph{spam}, 20 \emph{ham}) in \texttt{local\_messages.csv}, plus 24 separate legitimate \emph{tricky} messages (bank alerts, OTPs, and courier notifications, all labelled \emph{ham}) in \texttt{tricky\_messages.csv}.
+
+\subsection{Leakage-Free Data Splits}
+All splits use fixed seed \texttt{RANDOM\_SEED = 42} and are persisted in \texttt{data/splits/split\_ids.json}:
+\begin{itemize}
+    \item \textbf{UCI (70 / 15 / 15 stratified):} 3,611 training, 774 validation, and 774 test messages.
+    \item \textbf{Local:} 20 messages held out in \texttt{local\_holdout} (stratified) and 40 messages in \texttt{local\_train}.
+    \item \textbf{Tricky:} 24 messages kept strictly outside all training and tuning splits.
+\end{itemize}
