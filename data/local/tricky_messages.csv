@@ -11,3 +11,15 @@ ali_tricky_03,Daraz: Your order <ID> is out for delivery today. Track your parce
 ali_tricky_04,Leopards Courier: Shipment <ID> will be delivered today. Rider will call you from <PHONE>.,ham,ali,en
 ali_tricky_05,"EasyPaisa: You received Rs. 1,500 from <PHONE>. New balance is Rs. 4,200. Trx ID: <ID>.",ham,ali,en
 ali_tricky_06,492817 is your verification code for Google Account. Do not share this code with anyone.,ham,ali,en
+shadan_tricky_01,HBL: Rs 15000 has been debited from your a/c ending 4821 on 12-Dec. Available balance Rs 32500. Not you? Call <PHONE>,ham,shadan,en
+shadan_tricky_02,Meezan Bank: Aap ke account se Rs 3200 ATM withdrawal hua hai. Balance Rs 18700. Shukriya,ham,shadan,roman_ur
+shadan_tricky_03,Your OTP for login is 482916. Do not share it with anyone. Valid for 5 minutes,ham,shadan,en
+shadan_tricky_04,JazzCash: Aap ka OTP code 731502 hai. Isay kisi ke sath share na karein. Valid for 3 minutes,ham,shadan,mixed
+shadan_tricky_05,Easypaisa: You received Rs 5000 from <PHONE>. TID <ID>. New balance Rs 8200,ham,shadan,en
+shadan_tricky_06,UBL Digital: Aap ke account mein Rs 40000 credit hue hain. Ref <ID>. Shukriya,ham,shadan,roman_ur
+shadan_tricky_07,TCS: Your parcel <ID> is out for delivery today. Rider will call you from <PHONE>,ham,shadan,en
+shadan_tricky_08,Leopards Courier: Aap ka parcel <ID> kal deliver hoga. Tracking <URL>,ham,shadan,mixed
+shadan_tricky_09,Daraz: Your order <ID> has been shipped and will arrive in 2-3 days. Track at <URL>,ham,shadan,en
+shadan_tricky_10,Daraz: Aap ka order deliver karne ke liye rider <PHONE> aap se rabta karega. Cash on delivery Rs 2450,ham,shadan,mixed
+shadan_tricky_11,"Alfalah: Card ending 7733 used for Rs 6800 at a retail store on 12-Dec. If not you, block via app or call <PHONE>",ham,shadan,en
+shadan_tricky_12,Your verification code is 905247. Use it to complete your payment of Rs 1500. Never share this code,ham,shadan,en

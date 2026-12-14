@@ -1,0 +1,3 @@
+experiment,split,cleaner,features,model,imbalance,n_ham,n_spam,precision,recall,f1,macro_f1,fp,fn,seconds
+E1_uci_only,local_holdout,simple,bow,scratch_nb,none,7,13,1.0,0.8462,0.9167,0.8958,0,2,0.0243
+E2_uci_plus_local,local_holdout,simple,bow,scratch_nb,none,7,13,0.8125,1.0,0.8966,0.8119,3,0,0.0696

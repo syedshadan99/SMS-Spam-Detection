@@ -1,0 +1,5 @@
+experiment,split,cleaner,features,model,imbalance,n_ham,n_spam,precision,recall,f1,macro_f1,fp,fn,seconds,vocab_size
+e5_bow_vs_tfidf,uci_val,simple,bow,scratch_nb,none,677,97,0.9677,0.9278,0.9474,0.97,3,7,0.0774,6341
+e5_bow_vs_tfidf,uci_val,simple,tfidf,scratch_nb,none,677,97,1.0,0.6082,0.7564,0.8646,0,38,0.0834,6341
+e5_bow_vs_tfidf,uci_val,sms,bow,scratch_nb,none,677,97,0.9579,0.9381,0.9479,0.9703,4,6,0.1968,6288
+e5_bow_vs_tfidf,uci_val,sms,tfidf,scratch_nb,none,677,97,1.0,0.6804,0.8098,0.8937,0,31,0.2054,6288
