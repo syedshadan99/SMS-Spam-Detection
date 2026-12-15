@@ -1,7 +1,9 @@
 import numpy as np
+import pytest
 
 from spamdetect.explain.token_evidence import explain_message
 from spamdetect.models.baselines import build_logreg
+from spamdetect.models.baselines import fit_pipeline, predict_df
 from spamdetect.models.model_io import load_bundle, save_bundle
 from spamdetect.models.naive_bayes import MultinomialNaiveBayes
 from spamdetect.text.vectorize import build_vectorizer
@@ -69,3 +71,32 @@ def test_model_io_logreg_bundle(tmp_path) -> None:
 
     exp = explain_message(loaded, "free cash prize", top_k=5)
     assert np.isclose(exp["spam_probability"], float(loaded["model"].predict_proba(loaded["vectorizer"].transform(["free cash prize"]))[0, 1]))
+
+
+def test_shared_pipeline_all_model_types_and_vectorizers() -> None:
+    import pandas as pd
+
+    train = pd.DataFrame(
+        {
+            "text": ["ordinary class notice", "meeting tomorrow", "claim a reward", "urgent reward offer"],
+            "label": ["ham", "ham", "spam", "spam"],
+            "source": ["uci"] * 4,
+        }
+    )
+    probe = pd.DataFrame({"text": ["class tomorrow", "reward offer"]})
+    for cleaner in ("simple", "sms"):
+        for features in ("bow", "tfidf"):
+            for model_type in ("scratch_nb", "sklearn_nb", "logreg"):
+                pipeline = fit_pipeline(train, cleaner, features, model_type)
+                labels, scores = predict_df(pipeline, probe)
+                assert labels.shape == (2,)
+                assert scores.shape == (2,)
+                assert np.all((scores >= 0) & (scores <= 1))
+                assert pipeline["vectorizer"].analyzer.__module__ in {
+                    "spamdetect.text.simple_cleaner", "spamdetect.text.sms_cleaner"
+                }
+
+
+def test_missing_bundle_has_actionable_error(tmp_path) -> None:
+    with pytest.raises(FileNotFoundError, match="freeze_final_model.py"):
+        load_bundle(tmp_path / "missing.joblib")

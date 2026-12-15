@@ -1,49 +1,31 @@
-# Data Sources
+# Data sources and preparation
 
-## 1. UCI SMS Spam Collection
+## UCI SMS Spam Collection
 
-- **Dataset:** SMS Spam Collection, UCI Machine Learning Repository, dataset ID 228.
-- **Official page:** <https://archive.ics.uci.edu/dataset/228/sms+spam+collection>
-- **Official archive:** <https://archive.ics.uci.edu/static/public/228/sms%2Bspam%2Bcollection.zip>
-- **Authors:** Tiago Almeida and Jos Hidalgo.
-- **Official citation:** Almeida, T. & Hidalgo, J. (2011). *SMS Spam Collection* [Dataset]. UCI Machine Learning Repository. <https://doi.org/10.24432/C5CC84>.
-- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0).
-- **Officially reported size:** 5,574 instances. The loader prints the number actually observed in the downloaded file and reports any difference separately.
-- **Raw cache:** `data/raw/uci/SMSSpamCollection`.
-- **Generated clean data:** `data/processed/uci_clean.csv`.
+- Name: SMS Spam Collection, UCI Machine Learning Repository, dataset 228.
+- Official page: <https://archive.ics.uci.edu/dataset/228/sms+spam+collection>
+- DOI: <https://doi.org/10.24432/C5CC84>
+- Authors: Tiago Almeida and Jos Hidalgo.
+- Citation: Almeida, T. & Hidalgo, J. (2011). *SMS Spam Collection* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CC84.
+- License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+- UCI-reported size: 5,574 instances.
+- Raw cache: `data/raw/uci/SMSSpamCollection` (ignored by Git).
+- Clean generated data: `data/processed/uci_clean.csv` (ignored by Git).
 
-The official download is a ZIP archive containing the `SMSSpamCollection` text file. Each non-empty record is parsed at its first tab: the field before the tab is the class label and the complete remainder is the message. Text is decoded as UTF-8, normalized to Unicode NFC, trimmed, and internal whitespace is collapsed. Punctuation, numbers, currency symbols, and other message wording are preserved for later text-cleaning modules. No text vectorizer or model is fitted by this loader.
+The source is a headerless text file with one `label<TAB>message` record per line. The parser splits only at the first tab, decodes UTF-8 with the architecture-approved Latin-1 fallback, and counts malformed and invalid records without printing message contents. Labels are normalized to lowercase `ham` or `spam`; empty messages are excluded. Stored text is Unicode NFC with outer and repeated whitespace normalized while retaining case, punctuation, numbers, and wording. Same-label duplicate identities retain the first source occurrence. Conflicting-label identity groups are excluded rather than guessed.
 
-The loader accepts `ham` and `spam` labels after trimming surrounding whitespace and converting labels to lowercase. Rows with malformed structure, missing labels, missing text, or invalid labels are excluded and counted. Identical messages under lowercase and whitespace-normalized identity are grouped. Same-label duplicates retain their first source occurrence. If an identity has conflicting labels, all records in that identity group are excluded and the conflicting group and affected-record counts are reported; labels are never selected by majority or guessed from text.
+The shared schema is `id,text,label,source,language`. UCI rows use `source=uci` and the corpus-level tag `language=en`; this is not per-message language detection. `normalise_text()` applies NFC, lowercase, trimming, and whitespace collapse. `make_id()` takes the first 12 hexadecimal characters of SHA-1 over that normalized text encoded as UTF-8. The ID is deterministic, is not anonymisation, and is not derived from the label.
 
-Each retained ID is the first 12 hexadecimal characters of SHA-256 over its normalized, retained message text. IDs do not contain row numbers or labels. A detected short-ID collision stops output generation. The returned DataFrame and clean CSV use exactly `id,text,label,source,language`; UCI records have `source=uci` and corpus-level `language=en`. The language value describes the dataset convention and is not the result of per-message language detection.
+On 2026-12-15, the cached official-format file yielded 5,574 observed nonblank records; 5,574 parsed; no malformed rows, missing labels, missing text, or invalid labels; 415 duplicate records removed; no conflicting-label groups; and 5,159 retained records (4,517 ham, 642 spam). These are measurements from this local run, not constants used by the loader. The processed file was regenerated under the SHA-1 convention and remains ignored/untracked.
 
-The loader reports the official published instance count separately from observed raw records, parsed records, initial label distribution, invalid or missing record counts, duplicate handling, final distribution, removal total, and final class percentages. Counts are generated from the local file at runtime; no observed run results are asserted here.
+## Pakistani and synthetic sources
 
-### Reproduction
+The V2 source categories are `local`, `synthetic`, `synthetic_test`, and `tricky`, in addition to `uci`. `local` is reserved for exact real public-web message quotations whose source was verified by a human; it is holdout-only. `synthetic` is Run A training data, `synthetic_test` is independently generated Run B holdout data, and `tricky` is independently generated Run C ham-only challenge data. Synthetic samples are AI-assisted and are not messages collected from Pakistani phones. Pattern-reference URLs do not prove that synthetic wording appeared verbatim on those pages.
 
-From the repository root, run:
+The current repository's tracked local CSVs were last found to use contributor names in `source`, which violates the V2 source vocabulary. Their provenance and review eligibility were not established by that audit. Do not use them for V2 splitting, evaluation, or publication until the approved human handoff has been prepared and the shared outputs rebuilt. The combined synthetic input described by the project owner is not equivalent to separate Run A/B/C generation; no run files or reviewed handoff were available at the time of validation. Do not infer Run B from Run A or present synthetic evaluation as real-world performance.
 
-```powershell
-python -c "from spamdetect.data.load_uci import load_uci; df = load_uci(); print('shape:', df.shape); print('labels:', df['label'].value_counts().to_dict())"
-```
+Private collections and review handoffs belong only in ignored `data/private/`. Human collectors remove identifiers, and an independent human reviewer checks labels and remaining identifying details. Automated patterns cannot reliably find names or contextual identifiers. Shared CSVs may be committed only after the human review and publication approval required by the project workflow. Raw UCI and processed UCI files remain local and ignored.
 
-The first call downloads the official archive when no usable raw cache exists. Later calls reuse the local raw file. The cleaned CSV is generated by `load_uci()`; both raw and processed data directories are excluded from Git.
+## Limitations
 
-### Privacy and limitations
-
-The corpus is publicly distributed for research, but individual SMS records may contain phone numbers, links, or other identifiers. Raw and processed files remain local and ignored by Git. Message contents are treated only as data; links inside messages are never followed. The loader does not perform the separate team anonymization review.
-
-The collection combines messages from different sources, including UK spam reports and legitimate-message corpora associated with Singapore and other research. It is predominantly English and does not represent Pakistani SMS patterns or Roman Urdu adequately. Its size and source composition limit how broadly results should be generalized.
-
-## 2. Local Pakistani SMS Messages
-
-- **File:** `data/local/local_messages.csv`
-- **Contents:** Anonymised and manually reviewed English, Roman-Urdu, and mixed-language messages collected by the team (`source=local`).
-
-## 3. Tricky Legitimate Messages
-
-- **File:** `data/local/tricky_messages.csv`
-- **Contents:** Anonymised legitimate messages (`label=ham`, `source=tricky`) such as bank alerts, OTPs, and delivery notifications used only for false-positive evaluation.
-
-Synthetic SCRUM-12 samples are not authentic phone-collected messages. They must not be included in the official local dataset, final holdout, or reported real-world evaluation without project lead and instructor approval.
+The UCI corpus is predominantly English and does not adequately represent Pakistani SMS patterns or Roman Urdu. The local holdout is expected to be small. Results must state the provenance of each source and must not claim verified performance on Pakistani messages when only UCI or synthetic data was evaluated.

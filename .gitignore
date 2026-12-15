@@ -7,12 +7,16 @@ data/raw/uci/*
 data/processed/*
 !data/processed/.gitkeep
 notebooks/.ipynb_checkpoints/
+.ipynb_checkpoints/
 __pycache__/
 *.pyc
 .venv/
 .env
+.streamlit/secrets.toml
 *.egg-info/
 .pytest_cache/
+.idea/
+.vscode/
 *.aux
 *.bbl
 *.blg

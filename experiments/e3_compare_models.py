@@ -1,100 +1,64 @@
 import time
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 
+from spamdetect.config import ALPHA_GRID, LOGREG_C_GRID, RANDOM_SEED
 from spamdetect.data.splits import load_splits
 from spamdetect.evaluation.metrics import compute_metrics
-from spamdetect.evaluation.results_io import save_figure, save_table
-from spamdetect.models.baselines import build_logreg, build_sklearn_nb
-from spamdetect.models.naive_bayes import MultinomialNaiveBayes
-from spamdetect.text.vectorize import build_vectorizer
-
-
-def _encode_labels(series) -> list[int]:
-    return [1 if str(val).strip().lower() == "spam" else 0 for val in series]
-
-
-def _plot_comparison(df: pd.DataFrame):
-    fig, ax = plt.subplots(figsize=(8, 4.5))
-    models = df["model"].tolist()
-    x = np.arange(len(models))
-    width = 0.2
-
-    ax.bar(x - 1.5 * width, df["precision"], width, label="Precision")
-    ax.bar(x - 0.5 * width, df["recall"], width, label="Recall")
-    ax.bar(x + 0.5 * width, df["f1"], width, label="Spam F1")
-    ax.bar(x + 1.5 * width, df["macro_f1"], width, label="Macro F1")
-
-    ax.set_xticks(x)
-    ax.set_xticklabels(models)
-    ax.set_ylim(0, 1.08)
-    ax.set_ylabel("Score")
-    ax.set_title("E3: Model Comparison on UCI Validation (SMS Cleaner + TF-IDF)")
-    ax.legend(loc="lower right")
-    fig.tight_layout()
-    return fig
+from spamdetect.evaluation.results_io import metrics_row, save_figure, save_table
+from spamdetect.models.baselines import fit_pipeline, predict_df
 
 
 def main() -> None:
-    splits = load_splits()
+    splits = load_splits(uci_only=True)
     train_df = splits["uci_train"]
     val_df = splits["uci_val"]
-
-    y_train = _encode_labels(train_df["label"])
-    y_val = _encode_labels(val_df["label"])
-
-    cleaner = "sms"
-    features = "tfidf"
-    vectorizer = build_vectorizer(features, cleaner)
-    X_train = vectorizer.fit_transform(train_df["text"].tolist())
-    X_val = vectorizer.transform(val_df["text"].tolist())
-
-    models = [
-        ("scratch_nb", MultinomialNaiveBayes(alpha=1.0)),
-        ("sklearn_nb", build_sklearn_nb(alpha=1.0)),
-        ("logreg", build_logreg(class_weight=None)),
-    ]
+    y_true = val_df["label"].map({"ham": 0, "spam": 1}).to_numpy()
+    configurations = []
+    for model_type, features, grid, param_name in (
+        ("scratch_nb", "bow", ALPHA_GRID, "alpha"),
+        ("sklearn_nb", "bow", ALPHA_GRID, "alpha"),
+        ("logreg", "tfidf", LOGREG_C_GRID, "C"),
+        ("logreg", "bow", LOGREG_C_GRID, "C"),
+    ):
+        configurations.extend((model_type, features, {param_name: value}) for value in grid)
 
     rows = []
-    for model_name, model in models:
-        start = time.perf_counter()
-        model.fit(X_train, y_train)
-        y_pred = model.predict(X_val)
-        elapsed = time.perf_counter() - start
+    fitted = {}
+    for model_type, features, params in configurations:
+        started = time.perf_counter()
+        pipeline = fit_pipeline(train_df, "sms", features, model_type, params, "none", RANDOM_SEED)
+        predicted, _ = predict_df(pipeline, val_df)
+        metrics = compute_metrics(y_true, predicted)
+        elapsed = time.perf_counter() - started
+        rows.append(metrics_row("e3_compare_models", "uci_val", "sms", features, model_type, params, "none", metrics, elapsed))
+        fitted[(model_type, features, tuple(sorted(params.items())))] = pipeline
 
-        m = compute_metrics(y_val, y_pred)
-        rows.append(
-            {
-                "experiment": "e3_compare_models",
-                "split": "uci_val",
-                "cleaner": cleaner,
-                "features": features,
-                "model": model_name,
-                "imbalance": "none",
-                "n_ham": m["n_ham"],
-                "n_spam": m["n_spam"],
-                "precision": round(m["precision"], 4),
-                "recall": round(m["recall"], 4),
-                "f1": round(m["f1"], 4),
-                "macro_f1": round(m["macro_f1"], 4),
-                "fp": m["fp"],
-                "fn": m["fn"],
-                "seconds": round(elapsed, 4),
-            }
-        )
-
-    df = pd.DataFrame(rows)
-    table_path = save_table(df, "e3_compare_models")
-    fig = _plot_comparison(df)
-    fig_path = save_figure(fig, "e3_compare_models")
+    scratch = fit_pipeline(train_df, "sms", "bow", "scratch_nb", {"alpha": 1.0}, seed=RANDOM_SEED)
+    sklearn = fit_pipeline(train_df, "sms", "bow", "sklearn_nb", {"alpha": 1.0}, seed=RANDOM_SEED)
+    scratch_pred, _ = predict_df(scratch, val_df)
+    sklearn_pred, _ = predict_df(sklearn, val_df)
+    agreement = float((scratch_pred == sklearn_pred).mean())
+    frame = pd.DataFrame(rows)
+    save_table(frame, "e3_compare_models")
+    fig, ax = plt.subplots(figsize=(11, 5))
+    names = [f"{r['model']}\n{r['features']}\n{r['params']}" for r in rows]
+    x = range(len(frame))
+    ax.bar([i - 0.2 for i in x], frame["precision"], width=0.2, label="Precision")
+    ax.bar(x, frame["recall"], width=0.2, label="Recall")
+    ax.bar([i + 0.2 for i in x], frame["f1"], width=0.2, label="Spam F1")
+    ax.set_xticks(list(x), names, rotation=45, ha="right")
+    ax.set_ylim(0, 1.05)
+    ax.legend()
+    ax.set_title("E3: UCI validation model comparison")
+    fig.tight_layout()
+    save_figure(fig, "e3_model_comparison")
     plt.close(fig)
-
-    print(df.to_string(index=False))
-    print(f"Saved table to {table_path}")
-    print(f"Saved figure to {fig_path}")
+    print(frame.to_string(index=False))
+    print(f"Scratch/sklearn Naive Bayes prediction agreement at alpha=1: {agreement:.4f}")
 
 
 if __name__ == "__main__":

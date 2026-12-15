@@ -1,3 +1,5 @@
+import math
+
 import numpy as np
 from numpy import ndarray
 from scipy import sparse
@@ -5,7 +7,7 @@ from scipy import sparse
 
 class MultinomialNaiveBayes:
     def __init__(self, alpha: float = 1.0) -> None:
-        if alpha <= 0:
+        if not math.isfinite(float(alpha)) or alpha <= 0:
             raise ValueError("alpha must be greater than 0")
         self.alpha = float(alpha)
         self.classes_ = np.array([0, 1], dtype=int)
@@ -17,27 +19,30 @@ class MultinomialNaiveBayes:
         if sparse.issparse(X):
             if X.ndim != 2:
                 raise ValueError("X must be 2-dimensional")
-            if X.nnz > 0 and np.any(X.data < 0):
-                raise ValueError("X must not contain negative values")
+            if X.nnz > 0 and (np.any(~np.isfinite(X.data)) or np.any(X.data < 0)):
+                raise ValueError("X must contain finite non-negative values")
             return X
         arr = np.asarray(X, dtype=float)
         if arr.ndim != 2:
             raise ValueError("X must be 2-dimensional")
-        if np.any(arr < 0):
-            raise ValueError("X must not contain negative values")
+        if np.any(~np.isfinite(arr)) or np.any(arr < 0):
+            raise ValueError("X must contain finite non-negative values")
         return arr
 
     def fit(self, X, y) -> "MultinomialNaiveBayes":
         X_checked = self._validate_X(X)
-        y_arr = np.asarray(y, dtype=int)
+        y_raw = np.asarray(y)
+        if y_raw.ndim != 1 or not np.isin(y_raw, [0, 1]).all():
+            raise ValueError("y must contain only 0 (ham) and 1 (spam)")
+        y_arr = y_raw.astype(int)
         if y_arr.ndim != 1 or y_arr.shape[0] != X_checked.shape[0]:
             raise ValueError("y must be 1D with the same number of rows as X")
-        if not np.all(np.isin(y_arr, [0, 1])):
-            raise ValueError("y must contain only 0 (ham) and 1 (spam)")
 
         n_samples, n_features = X_checked.shape
         if n_samples == 0:
             raise ValueError("X must not be empty")
+        if n_features == 0:
+            raise ValueError("X must contain at least one feature")
 
         self.n_features_in_ = n_features
         self.class_log_prior_ = np.zeros(2, dtype=float)

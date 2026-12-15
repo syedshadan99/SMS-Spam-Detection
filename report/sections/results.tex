@@ -1,1 +1,17 @@
 \section{Results}
+\label{sec:results}
+
+\subsection{UCI Validation Experiments}
+The available UCI corpus was processed locally using the V2 identity policy. The raw file contained 5,574 parsed records. Deduplication removed 415 rows and produced 5,159 records: 4,517 ham and 642 spam. A deterministic stratified split produced a 774-record validation partition (677 ham and 97 spam). The following experiments use this validation partition only; they do not measure performance on Pakistani SMS traffic.
+
+E3 compared 12 validation configurations. Scratch and scikit-learn Multinomial Naive Bayes agreed on all predictions under the matched SMS-cleaner, bag-of-words, $\alpha=1$ configuration. The best observed spam F1 was 0.9579 (precision 0.9785, recall 0.9381, 2 false positives, and 6 false negatives), attained by both Naive Bayes implementations with SMS-aware cleaning, bag-of-words, and $\alpha=0.5$. This is validation evidence only, not a final model selection or test result.
+
+In E4, scratch Naive Bayes without imbalance treatment produced precision 0.9783, recall 0.9278, F1 0.9524, 2 false positives, and 7 false negatives. Oversampling that training set changed these values to 0.8922, 0.9381, 0.9146, 11, and 6 respectively. Logistic Regression with TF-IDF produced F1 0.8876 without imbalance treatment, 0.9192 with class weighting, and 0.9231 with training-only oversampling. These comparisons do not imply that an imbalance method generalizes better to a separate holdout.
+
+In E5, SMS-aware cleaning with bag-of-words achieved F1 0.9524 (precision 0.9783, recall 0.9278, 2 false positives, and 7 false negatives). Simple cleaning with bag-of-words achieved F1 0.9474. TF-IDF configurations had zero false positives in this validation partition but lower recall: 0.6082 for simple cleaning and 0.6392 for SMS-aware cleaning. The observed vocabulary sizes were 6,346 for the simple cleaner and 6,689 for the SMS-aware cleaner.
+
+\subsection{Unavailable Evaluations}
+The approved Run A, Run B, Run C, reviewed local records, and verified real-web source manifest were not available for agent processing. Existing tracked local CSVs have legacy contributor-valued source tags and no verified publication review evidence; they were not used. The combined synthetic private input was not opened. Accordingly, source-based full splits, model freezing, final UCI test evaluation, local holdout evaluation, E6, and E7 remain unrun. No final model bundle or final evaluation results are claimed. Human provenance confirmation, independent review, instructor policy clarification, and the explicit model-freeze confirmation remain outstanding.
+
+\subsection{Reproducibility and Limitations}
+The measured validation tables and figures were generated from actual executions and are stored under the project results directories. The application server started successfully in the local environment, but the frozen-model inference path and browser interactions remain unverified because the approved V2 model bundle is blocked on reviewed datasets. UCI-only validation does not establish performance on local Pakistani messages, Roman Urdu, real-world fraud, or the synthetic evaluation categories.

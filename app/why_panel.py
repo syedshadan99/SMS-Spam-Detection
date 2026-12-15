@@ -16,7 +16,7 @@ def render(explanation: dict | None = None) -> None:
     st.write(f"Model spam score (not a guaranteed probability): **{score:.4f}**")
 
     if not spam_words and not ham_words:
-        st.info("No known words from the training vocabulary appeared in this message.")
+        st.info("No known words in this message.")
         return
 
     all_weights = [abs(w) for _, w in spam_words] + [abs(w) for _, w in ham_words]

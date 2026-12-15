@@ -1,16 +1,14 @@
-\section{Methodology and Implementation}
+\section{Methodology}
 \label{sec:methodology}
 
-\subsection{Text Cleaning and Feature Extraction}
-We compare two deterministic tokenisers fitted exclusively on training text:
-\begin{itemize}
-    \item \textbf{Simple Cleaner (\texttt{clean\_simple}):} Lowercases text, strips symbols and digits, and splits into alphabetic tokens.
-    \item \textbf{SMS-Aware Cleaner (\texttt{clean\_sms}):} Lowercases text while preserving anonymisation placeholders (\texttt{<PHONE>}, \texttt{<URL>}, \texttt{<EMAIL>}, \texttt{<ID>}), mapping numeric runs to \texttt{<NUM>}, retaining currency markers (\texttt{rs}, \texttt{\$}, \texttt{\pounds}), and avoiding unconditional stop-word removal so OTP structures remain intact.
-\end{itemize}
-Cleaned tokens feed unigram Bag-of-Words (\texttt{CountVectorizer}) or TF-IDF (\texttt{TfidfVectorizer}) matrices with \texttt{min\_df=1}.
+\subsection{Data Validation and Splitting}
+The loader validates the official UCI tab-delimited format, label set, and message text, then removes normalized duplicate identities before partitioning. Identity normalization uses NFC, lowercase, and collapsed whitespace; the 12-character message key is derived from SHA-1 of the normalized text. The revised source methodology uses stratified 70/15/15 UCI train, validation, and test partitions. Synthetic Run A is training-only; verified real-web messages and independently generated Run B records are holdout-only; Run C remains a separate ham-only challenge set. Near-duplicate checks protect training and evaluation boundaries. Full local splitting is pending eligible reviewed data.
 
-\subsection{Models and Class Imbalance}
-Our primary model is a from-scratch \textbf{Multinomial Naive Bayes} classifier implemented with NumPy~\cite{harris2020numpy} and SciPy~\cite{virtanen2020scipy} using Laplace smoothing ($\alpha = 1.0$)~\cite{mccallum1998naivebayes}, log-space scoring, and log-sum-exp probability normalisation. We compare it against Scikit-learn~\cite{pedregosa2011scikit} \texttt{MultinomialNB} and \texttt{LogisticRegression} (\texttt{max\_iter=1000}, fixed seed). To handle class imbalance on training splits only, we evaluate baseline (no modification), \texttt{class\_weight="balanced"} (for Logistic Regression), and random minority oversampling.
+\subsection{Text Cleaning and Feature Extraction}
+We compare two tokenizers. The simple cleaner lowercases and retains Unicode letters and whitespace while removing digits and symbols. The SMS-aware cleaner applies NFKC normalization, reuses privacy patterns, preserves recognized placeholders (\texttt{<PHONE>}, \texttt{<URL>}, \texttt{<EMAIL>}, \texttt{<ID>}, \texttt{<NAME>}, and \texttt{<NUM>}), maps numeric tokens to \texttt{<NUM>}, and retains mixed alphanumeric words, apostrophes, and currency markers. Neither cleaner removes stop words or stems tokens. The tokens feed unigram CountVectorizer or TfidfVectorizer with \texttt{min\_df=1}; each fitted vectorizer sees training texts only.
+
+\subsection{Models and Imbalance}
+The from-scratch Multinomial Naive Bayes implementation uses NumPy and SciPy with class priors, Laplace-smoothed token probabilities, and log-space scoring. Baselines include Scikit-learn MultinomialNB and Logistic Regression. A single \texttt{fit\_pipeline} handles training, vectorization, and any selected training-only treatment. Random oversampling applies only to training feature rows; balanced class weighting applies only to Logistic Regression. Validation and evaluation inputs are never oversampled.
 
 \subsection{Model Selection, Explainability, and Metrics}
-Final model selection uses validation data (\texttt{uci\_val}) only, prioritising spam F1 together with spam precision, false-positive count, and interpretability. For each prediction, \texttt{explain\_message} extracts per-token log-odds contributions $\text{count}(w,x)[\log P(w|\text{spam}) - \log P(w|\text{ham})]$ (or coefficient weights for Logistic Regression) and presents the top spam- and ham-pushing words in the Streamlit ``Why?'' panel. All experiments report precision, recall, F1, macro F1, and confusion-matrix counts (\texttt{FP}, \texttt{FN}).
+Validation candidates are ranked by spam F1, then spam precision, fewer false positives, and model simplicity. A human must explicitly confirm the freeze. The final model is planned for training on UCI train plus approved synthetic Run A, then a single evaluation on UCI test; no test result may be used to tune or reselect. Token-level explanations use fitted Naive Bayes log-odds contributions or Logistic Regression coefficients. Reported metrics include precision, recall, spam F1, macro F1, false-positive rate, and integer confusion counts. Synthetic, real-web, UCI, and tricky results remain clearly separated.

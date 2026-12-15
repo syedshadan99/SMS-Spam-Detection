@@ -4,6 +4,11 @@ from scipy import sparse
 
 def oversample(X, y, seed: int) -> tuple:
     y_arr = np.asarray(y)
+    X = X if sparse.issparse(X) else np.asarray(X)
+    if getattr(X, "ndim", None) != 2 or y_arr.ndim != 1 or X.shape[0] != y_arr.shape[0]:
+        raise ValueError("y must be one-dimensional and match the rows of X")
+    if y_arr.size == 0:
+        raise ValueError("Cannot oversample an empty dataset")
     classes, counts = np.unique(y_arr, return_counts=True)
     if len(classes) < 2:
         return X, y_arr
@@ -31,10 +36,11 @@ def oversample(X, y, seed: int) -> tuple:
 
 def compute_class_weights(y) -> dict:
     y_arr = np.asarray(y)
+    if y_arr.ndim != 1 or set(np.unique(y_arr)) != {0, 1}:
+        raise ValueError("Class weights require both encoded classes 0 and 1")
     classes, counts = np.unique(y_arr, return_counts=True)
     n_samples = len(y_arr)
-    n_classes = len(classes)
     return {
-        int(cls): float(n_samples / (n_classes * int(count)))
+        int(cls): float(n_samples / (2 * int(count)))
         for cls, count in zip(classes, counts)
     }

@@ -1,20 +1,26 @@
 import numpy as np
 from scipy import sparse
+from spamdetect.models.baselines import predict_df
 
 
 def explain_message(bundle: dict, text: str, top_k: int = 10) -> dict:
     vectorizer = bundle["vectorizer"]
     model = bundle["model"]
 
+    import pandas as pd
+
     X = vectorizer.transform([text])
-    pred = int(model.predict(X)[0])
+    pred_values, score_values = predict_df(bundle, pd.DataFrame({"text": [text]}))
+    pred = int(pred_values[0])
     label = "spam" if pred == 1 else "ham"
-    spam_probability = float(model.predict_proba(X)[0, 1])
+    spam_probability = float(score_values[0])
 
     if hasattr(model, "feature_log_prob_"):
         weights = np.asarray(model.feature_log_prob_[1] - model.feature_log_prob_[0], dtype=float)
+        prior_log_odds = float(model.class_log_prior_[1] - model.class_log_prior_[0])
     elif hasattr(model, "coef_"):
         weights = np.asarray(model.coef_, dtype=float).ravel()
+        prior_log_odds = float(np.asarray(model.intercept_).ravel()[0])
     else:
         raise ValueError("Unsupported model type for token explanation")
 
@@ -44,4 +50,5 @@ def explain_message(bundle: dict, text: str, top_k: int = 10) -> dict:
         "spam_probability": spam_probability,
         "spam_words": spam_words,
         "ham_words": ham_words,
+        "baseline_log_odds": prior_log_odds,
     }

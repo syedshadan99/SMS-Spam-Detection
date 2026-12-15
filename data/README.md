@@ -1,9 +1,10 @@
 # Data Directory
 
-- `raw/uci/`: Downloaded UCI SMS Spam Collection (ignored by Git).
-- `private/`: Raw collected messages before anonymisation (never committed to Git).
-- `local/`: Anonymised local messages (`local_messages.csv`) and tricky test messages (`tricky_messages.csv`).
-- `processed/`: Generated cleaned data (ignored by Git).
-- `splits/`: Saved split IDs (`split_ids.json`).
+- `raw/uci/`: Official UCI download cache; ignored by Git.
+- `private/`: Human-owned collection, synthetic-run, and review inputs; ignored and never opened by the coding agent.
+- `local/local_messages.csv`: Approved shared rows from `local`, `synthetic`, and `synthetic_test` sources.
+- `local/tricky_messages.csv`: Separate ham-only `tricky` challenge rows.
+- `processed/`: Regenerable UCI clean data; ignored by Git.
+- `splits/split_ids.json`: Deterministic split identities; regenerated only from approved source files.
 
-All CSV files use columns: `id,text,label,source,language`.
+Shared files use `id,text,label,source,language`. Private preparation inputs may use different schemas described in `MASTER_ARCHITECTURE.md`. Synthetic text is not phone-collected data; real web text is eligible only after exact-source verification and independent review. Do not merge or publish data while provenance, privacy review, source categories, or the instructor's synthetic-data policy remain unresolved.

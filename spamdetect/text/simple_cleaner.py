@@ -1,9 +1,5 @@
-import re
-
-
 def clean_simple(text: str) -> list[str]:
     if not text:
         return []
-    lowered = text.lower()
-    letters_only = re.sub(r"[^a-z\s]", " ", lowered)
+    letters_only = "".join(char.lower() if char.isalpha() or char.isspace() else " " for char in str(text))
     return letters_only.split()

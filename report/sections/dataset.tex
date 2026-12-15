@@ -1,18 +1,15 @@
 \section{Dataset and Preprocessing}
 \label{sec:dataset}
 
-Our system combines a public English benchmark with locally collected Pakistani messages and a separate set of legitimate alert-style messages. Every dataset uses the shared schema \texttt{(id, text, label, source, language)}, where \texttt{id} is a short SHA-256 hash of the normalised message text.
+The project uses the UCI SMS Spam Collection as its public benchmark and plans to evaluate Pakistani-context inputs with distinct provenance and roles. Every shared data frame uses \texttt{(id, text, label, source, language)}. A message ID is a deterministic short SHA-1 identity derived from normalized text; it is not anonymisation.
 
 \subsection{UCI SMS Spam Collection}
-We use the UCI SMS Spam Collection~\cite{almeida2011uci}, which contains 5,574 raw English SMS messages (4,827 \emph{ham}, 747 \emph{spam}). After whitespace normalisation and exact-duplicate removal (415 duplicate rows removed, with 0 missing or conflicting-label rows), 5,159 unique messages remain: 4,517 \emph{ham} (87.56\%) and 642 \emph{spam} (12.44\%).
+The SMS Spam Collection~\cite{almeida2011uci} is UCI dataset 228. UCI reports 5,574 instances and distributes a tab-delimited text file. The observed local run on 15 December 2026 parsed 5,574 records (4,827 ham and 747 spam), removed 415 same-label normalized duplicates, and retained 5,159 records (4,517 ham and 642 spam). No malformed, missing, or invalid-label records and no conflicting-label groups were observed in that run. These measurements are generated from the cached dataset, not hard-coded values.
 
-\subsection{Local Pakistani and Tricky Messages}
-Because global English datasets do not capture Pakistani mobile scams, JazzCash/Easypaisa phrasing, or Roman-Urdu traffic, team members collected anonymised local messages across English, Roman Urdu, and mixed-language text. Raw private files remain outside version control, and automated anonymisation replaces phone numbers, URLs, emails, and long numeric IDs with \texttt{<PHONE>}, \texttt{<URL>}, \texttt{<EMAIL>}, and \texttt{<ID>} before manual second-member verification. In total, the shared local corpus contains 60 messages (40 \emph{spam}, 20 \emph{ham}) in \texttt{local\_messages.csv}, plus 24 separate legitimate \emph{tricky} messages (bank alerts, OTPs, and courier notifications, all labelled \emph{ham}) in \texttt{tricky\_messages.csv}.
+\subsection{Pakistani and Synthetic Sources}
+The updated methodology distinguishes verified exact public-web messages (\texttt{source=local}, holdout only), synthetic Run A (\texttt{source=synthetic}, training only), independently generated synthetic Run B (\texttt{source=synthetic\_test}, holdout only), and synthetic Run C (\texttt{source=tricky}, ham-only challenge evaluation). Synthetic messages are AI-assisted examples, not messages received from Pakistani phones; their pattern-reference URLs do not verify exact wording. The instructor's policy on whether synthetic records satisfy the local-data requirement remains to be documented.
 
-\subsection{Leakage-Free Data Splits}
-All splits use fixed seed \texttt{RANDOM\_SEED = 42} and are persisted in \texttt{data/splits/split\_ids.json}:
-\begin{itemize}
-    \item \textbf{UCI (70 / 15 / 15 stratified):} 3,611 training, 774 validation, and 774 test messages.
-    \item \textbf{Local:} 20 messages held out in \texttt{local\_holdout} (stratified) and 40 messages in \texttt{local\_train}.
-    \item \textbf{Tricky:} 24 messages kept strictly outside all training and tuning splits.
-\end{itemize}
+At the time of this report update, the tracked local CSVs use contributor names in the source field and are not compatible with the revised source vocabulary. The existence of a combined private synthetic input does not verify separate Run A/B/C provenance, public source quotes, or independent review. No local counts are therefore reported as eligible or authentic, and the current files are not used in the updated split or evaluation workflow pending human review and approved regeneration.
+
+\subsection{Leakage-Free Splits}
+The updated split policy stratifies UCI into 70/15/15 train, validation, and test partitions using seed 42. Synthetic Run A is training-only. Verified web records and Run B form a separately tagged local holdout; Run C remains isolated for challenge evaluation. The local holdout requires at least six ham and six spam records. Split IDs use the current SHA-1 convention and are persisted only after approved source data passes validation. Updated local split sizes are pending the reviewed data handoff.

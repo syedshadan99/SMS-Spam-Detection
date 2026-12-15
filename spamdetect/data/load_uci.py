@@ -13,21 +13,25 @@ from pandas import DataFrame
 
 from spamdetect.config import DATA_DIR
 
-UCI_URL = "https://archive.ics.uci.edu/static/public/228/sms%2Bspam%2Bcollection.zip"
+UCI_URLS = [
+    "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+    "http://archive.ics.uci.edu/ml/machine-learning-databases/00228/smsspamcollection.zip",
+]
 OFFICIAL_INSTANCE_COUNT = 5574
 DATASET_COLUMNS = ["id", "text", "label", "source", "language"]
 
 
-def _normalise_text(text: str) -> str:
-    return " ".join(unicodedata.normalize("NFC", text).split())
+def normalise_text(text: str) -> str:
+    return " ".join(unicodedata.normalize("NFC", str(text)).lower().split())
 
 
-def _identity_text(text: str) -> str:
-    return " ".join(text.lower().split())
+def make_id(text: str) -> str:
+    return hashlib.sha1(normalise_text(text).encode("utf-8")).hexdigest()[:12]
 
 
-def _make_id(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+_normalise_text = normalise_text
+_identity_text = normalise_text
+_make_id = make_id
 
 
 def _parse_lines(raw_text: str) -> tuple[list[dict[str, str]], Counter[str]]:
@@ -46,7 +50,7 @@ def _parse_lines(raw_text: str) -> tuple[list[dict[str, str]], Counter[str]]:
 
         raw_label, raw_message = line.split("\t", 1)
         label = raw_label.strip().lower()
-        message = _normalise_text(raw_message)
+        message = " ".join(unicodedata.normalize("NFC", raw_message).split())
 
         if not label:
             counts["missing_labels"] += 1
@@ -67,8 +71,9 @@ def _parse_lines(raw_text: str) -> tuple[list[dict[str, str]], Counter[str]]:
 def _read_utf8(path: Path) -> str:
     try:
         return path.read_text(encoding="utf-8")
-    except UnicodeDecodeError as exc:
-        raise ValueError("The UCI raw file is not valid UTF-8.") from exc
+    except UnicodeDecodeError:
+        print("UCI raw dataset decoded with the architecture-approved Latin-1 fallback.")
+        return path.read_text(encoding="latin-1")
 
 
 def _usable_raw_file(path: Path) -> bool:
@@ -98,18 +103,22 @@ def _write_bytes_atomically(path: Path, content: bytes) -> None:
 
 
 def _download_archive() -> bytes:
-    try:
-        with urllib.request.urlopen(UCI_URL, timeout=30) as response:
-            status = getattr(response, "status", 200)
-            if status != 200:
-                raise RuntimeError(f"UCI download returned HTTP status {status}.")
-            archive = response.read()
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        raise RuntimeError("Unable to download the official UCI SMS Spam Collection.") from exc
-
-    if not archive:
-        raise RuntimeError("The official UCI download was empty.")
-    return archive
+    for url in UCI_URLS:
+        try:
+            with urllib.request.urlopen(url, timeout=30) as response:
+                status = getattr(response, "status", 200)
+                if status != 200:
+                    raise RuntimeError(f"HTTP status {status}")
+                archive = response.read()
+            if archive:
+                return archive
+        except (urllib.error.URLError, TimeoutError, OSError, RuntimeError):
+            continue
+    raise RuntimeError(
+        "Unable to download the official UCI SMS Spam Collection from configured URLs; "
+        "download it from https://archive.ics.uci.edu/dataset/228/sms+spam+collection "
+        "and place SMSSpamCollection in data/raw/uci/."
+    )
 
 
 def download_uci() -> Path:
@@ -146,12 +155,13 @@ def download_uci() -> Path:
 
     try:
         decoded_content = raw_content.decode("utf-8")
-    except UnicodeDecodeError as exc:
-        raise RuntimeError("The UCI dataset file is not valid UTF-8.") from exc
+    except UnicodeDecodeError:
+        decoded_content = raw_content.decode("latin-1")
+        print("UCI raw dataset decoded with the architecture-approved Latin-1 fallback.")
 
     records, _ = _parse_lines(decoded_content)
-    if not records:
-        raise RuntimeError("The official UCI dataset file contains no valid SMS records.")
+    if len(records) < 2 or {record["label"] for record in records} != {"ham", "spam"}:
+        raise RuntimeError("The official UCI dataset file failed basic label and record integrity checks.")
 
     _write_bytes_atomically(target, raw_content)
     return target
@@ -188,7 +198,7 @@ def load_uci() -> DataFrame:
     initial_distribution = Counter(record["label"] for record in records)
     identities = defaultdict(list)
     for record in records:
-        identities[_identity_text(record["text"])].append(record)
+        identities[normalise_text(record["text"])].append(record)
 
     conflicting_identities = {
         identity
@@ -205,13 +215,13 @@ def load_uci() -> DataFrame:
     retained_records = []
     seen_identities = set()
     for record in records:
-        identity = _identity_text(record["text"])
+        identity = normalise_text(record["text"])
         if identity in conflicting_identities or identity in seen_identities:
             continue
         seen_identities.add(identity)
         retained_records.append(record)
 
-    ids = [_make_id(record["text"]) for record in retained_records]
+    ids = [make_id(record["text"]) for record in retained_records]
     if len(ids) != len(set(ids)):
         raise ValueError("A short UCI message ID collision was detected; no clean CSV was written.")
 

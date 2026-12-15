@@ -1,5 +1,5 @@
-experiment,split,cleaner,features,model,imbalance,n_ham,n_spam,precision,recall,f1,macro_f1,fp,fn,seconds,vocab_size
-e5_bow_vs_tfidf,uci_val,simple,bow,scratch_nb,none,677,97,0.9677,0.9278,0.9474,0.97,3,7,0.0774,6341
-e5_bow_vs_tfidf,uci_val,simple,tfidf,scratch_nb,none,677,97,1.0,0.6082,0.7564,0.8646,0,38,0.0834,6341
-e5_bow_vs_tfidf,uci_val,sms,bow,scratch_nb,none,677,97,0.9579,0.9381,0.9479,0.9703,4,6,0.1968,6288
-e5_bow_vs_tfidf,uci_val,sms,tfidf,scratch_nb,none,677,97,1.0,0.6804,0.8098,0.8937,0,31,0.2054,6288
+experiment,split,cleaner,features,model,params,imbalance,n_ham,n_spam,precision,recall,f1,macro_f1,fp,fn,seconds,vocab_size
+e5_bow_vs_tfidf,uci_val,simple,bow,scratch_nb,"{""alpha"":1.0}",none,677,97,0.967741935483871,0.9278350515463918,0.9473684210526316,0.9700023254011317,3,7,0.23087390000000596,6346
+e5_bow_vs_tfidf,uci_val,simple,tfidf,scratch_nb,"{""alpha"":1.0}",none,677,97,1.0,0.6082474226804123,0.7564102564102563,0.8645557029177717,0,38,0.22553990000005797,6346
+e5_bow_vs_tfidf,uci_val,sms,bow,scratch_nb,"{""alpha"":1.0}",none,677,97,0.9782608695652174,0.9278350515463918,0.9523809523809524,0.9728792179123306,2,7,0.47853440000017144,6689
+e5_bow_vs_tfidf,uci_val,sms,tfidf,scratch_nb,"{""alpha"":1.0}",none,677,97,1.0,0.6391752577319587,0.7798742138364779,0.8773381148376054,0,35,0.4406851999997343,6689

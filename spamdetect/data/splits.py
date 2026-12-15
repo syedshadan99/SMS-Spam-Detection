@@ -1,151 +1,214 @@
 import json
+import os
+import re
+import tempfile
 from pathlib import Path
 
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-from spamdetect.config import DATA_DIR, LOCAL_TEST_SIZE, RANDOM_SEED, SPLIT_RATIOS
-from spamdetect.data.load_uci import load_uci
-from spamdetect.data.merge_local import load_local
+from spamdetect.config import DATA_DIR, MIN_HOLDOUT_PER_CLASS, RANDOM_SEED, SPLIT_RATIOS, TABLES_DIR
+from spamdetect.data.load_uci import load_uci, make_id, normalise_text
+from spamdetect.data.merge_local import load_local, load_tricky
 
 SPLIT_COLS = ["id", "text", "label", "source", "language"]
+SPLIT_KEYS = ("uci_train", "uci_val", "uci_test", "local_train", "local_holdout")
+_TOKEN_RE = re.compile(r"\w+", re.UNICODE)
+
+
+def _near_duplicate(left: str, right: str) -> bool:
+    left_tokens = set(_TOKEN_RE.findall(normalise_text(left)))
+    right_tokens = set(_TOKEN_RE.findall(normalise_text(right)))
+    return bool(left_tokens and right_tokens) and len(left_tokens & right_tokens) / len(left_tokens | right_tokens) >= 0.8
 
 
 def _clean_dedup(df: pd.DataFrame) -> pd.DataFrame:
-    if df.empty:
-        return pd.DataFrame(columns=SPLIT_COLS)
+    if list(df.columns) != SPLIT_COLS:
+        raise ValueError("Dataset must use the shared id,text,label,source,language schema.")
     cleaned = df.copy()
-    cleaned["norm_text"] = cleaned["text"].astype(str).apply(lambda s: " ".join(s.lower().split()))
-    cleaned = cleaned.drop_duplicates(subset=["norm_text"], keep="first")
-    cleaned = cleaned.drop_duplicates(subset=["id"], keep="first")
-    return cleaned[SPLIT_COLS].reset_index(drop=True)
+    for col in SPLIT_COLS:
+        if cleaned[col].isna().any():
+            raise ValueError(f"Dataset contains missing values in {col}.")
+    cleaned["identity"] = cleaned["text"].astype(str).map(normalise_text)
+    if cleaned["identity"].eq("").any():
+        raise ValueError("Dataset contains blank message text.")
+    if not cleaned["label"].isin({"ham", "spam"}).all():
+        raise ValueError("Dataset contains invalid labels.")
+    if cleaned["id"].astype(str).tolist() != cleaned["text"].astype(str).map(make_id).tolist():
+        raise ValueError("Dataset contains IDs incompatible with the current SHA-1 convention.")
+    label_conflicts = cleaned.groupby("identity")["label"].nunique()
+    if label_conflicts.gt(1).any():
+        raise ValueError("Dataset contains normalized messages with conflicting labels.")
+    return cleaned.drop_duplicates("identity", keep="first").drop_duplicates("id", keep="first")[SPLIT_COLS].reset_index(drop=True)
 
 
-def _can_stratify(y, test_size) -> bool:
-    counts = pd.Series(y).value_counts()
-    if len(counts) < 2 or int(counts.min()) < 2:
-        return False
-    n_total = len(y)
-    n_test = int(round(n_total * test_size)) if isinstance(test_size, float) else int(test_size)
-    n_train = n_total - n_test
-    return n_test >= len(counts) and n_train >= len(counts)
+def _check_no_overlap(groups: dict[str, pd.DataFrame]) -> None:
+    names = list(groups)
+    for i, name in enumerate(names):
+        ids = set(groups[name]["id"].astype(str))
+        identities = set(groups[name]["text"].astype(str).map(normalise_text))
+        for other in names[i + 1 :]:
+            if ids & set(groups[other]["id"].astype(str)):
+                raise ValueError(f"Duplicate message IDs cross partitions: {name} and {other}.")
+            if identities & set(groups[other]["text"].astype(str).map(normalise_text)):
+                raise ValueError(f"Duplicate normalized messages cross partitions: {name} and {other}.")
+            check_templates = {name, other}.issubset({"local_train", "local_holdout", "tricky"})
+            if check_templates and any(
+                _near_duplicate(left, right)
+                for left in groups[name]["text"]
+                for right in groups[other]["text"]
+            ):
+                raise ValueError(f"Near-duplicate template overlap detected between {name} and {other}.")
 
 
 def make_splits(uci_df, local_df) -> dict:
+    uci_original = uci_df.copy()
+    local_original = local_df.copy()
     uci_clean = _clean_dedup(uci_df)
     local_clean = _clean_dedup(local_df)
+    if not uci_clean["source"].eq("uci").all():
+        raise ValueError("UCI input must contain only source=uci records.")
+    if not local_clean["source"].isin({"local", "synthetic", "synthetic_test"}).all():
+        raise ValueError("Local input contains an invalid source category.")
 
     train_ratio, val_ratio, test_ratio = SPLIT_RATIOS
-    temp_ratio = val_ratio + test_ratio
-    strat_uci = uci_clean["label"] if _can_stratify(uci_clean["label"], temp_ratio) else None
-    uci_train, uci_temp = train_test_split(
-        uci_clean,
-        test_size=temp_ratio,
-        stratify=strat_uci,
-        random_state=RANDOM_SEED,
-    )
+    if abs(train_ratio + val_ratio + test_ratio - 1.0) > 1e-9:
+        raise ValueError("Split ratios must sum to one.")
+    uci_train, uci_val, uci_test = _split_uci(uci_clean)
+    local_train = local_clean[local_clean["source"].eq("synthetic")].copy()
+    local_holdout = local_clean[local_clean["source"].isin({"local", "synthetic_test"})].copy()
+    for label in ("ham", "spam"):
+        available = int(local_holdout["label"].eq(label).sum())
+        if available < MIN_HOLDOUT_PER_CLASS:
+            raise ValueError(
+                f"Local holdout requires at least {MIN_HOLDOUT_PER_CLASS} {label} records; "
+                f"only {available} are available."
+            )
 
-    val_share = val_ratio / temp_ratio
-    strat_temp = uci_temp["label"] if _can_stratify(uci_temp["label"], 1.0 - val_share) else None
-    uci_val, uci_test = train_test_split(
-        uci_temp,
-        test_size=1.0 - val_share,
-        stratify=strat_temp,
-        random_state=RANDOM_SEED,
-    )
-
-    if local_clean.empty:
-        local_train = pd.DataFrame(columns=SPLIT_COLS)
-        local_holdout = pd.DataFrame(columns=SPLIT_COLS)
-    elif len(local_clean) <= LOCAL_TEST_SIZE:
-        local_train = pd.DataFrame(columns=SPLIT_COLS)
-        local_holdout = local_clean.copy()
-    else:
-        strat_local = (
-            local_clean["label"]
-            if _can_stratify(local_clean["label"], LOCAL_TEST_SIZE)
-            else None
-        )
-        local_train, local_holdout = train_test_split(
-            local_clean,
-            test_size=LOCAL_TEST_SIZE,
-            stratify=strat_local,
-            random_state=RANDOM_SEED,
-        )
-
-    return {
+    splits = {
         "uci_train": uci_train[SPLIT_COLS].reset_index(drop=True),
         "uci_val": uci_val[SPLIT_COLS].reset_index(drop=True),
         "uci_test": uci_test[SPLIT_COLS].reset_index(drop=True),
         "local_train": local_train[SPLIT_COLS].reset_index(drop=True),
         "local_holdout": local_holdout[SPLIT_COLS].reset_index(drop=True),
     }
+    accounting = {}
+    for name, original, cleaned in (("uci", uci_original, uci_clean), ("local", local_original, local_clean)):
+        for stage, frame in (("original", original), ("cleaned", cleaned)):
+            labels = frame["label"] if "label" in frame.columns else pd.Series(dtype=str)
+            accounting[(name, stage)] = {
+                "n_total": int(len(frame)),
+                "n_ham": int(labels.eq("ham").sum()),
+                "n_spam": int(labels.eq("spam").sum()),
+            }
+    splits["uci_train"].attrs["data_accounting"] = accounting
+    if not splits["local_train"]["source"].eq("synthetic").all() and not splits["local_train"].empty:
+        raise ValueError("Only source=synthetic records may enter local_train.")
+    if not splits["local_holdout"]["source"].isin({"local", "synthetic_test"}).all():
+        raise ValueError("Only local and synthetic_test records may enter local_holdout.")
+    _check_no_overlap(splits)
+    tricky = _clean_dedup(load_tricky())
+    _check_no_overlap({**splits, "tricky": tricky})
+    return splits
 
 
-def _split_summary(df: pd.DataFrame) -> dict:
+def _split_uci(uci_clean: pd.DataFrame):
+    if set(uci_clean["label"]) != {"ham", "spam"}:
+        raise ValueError("UCI data must contain both ham and spam before splitting.")
+    train_ratio, val_ratio, test_ratio = SPLIT_RATIOS
+    if abs(train_ratio + val_ratio + test_ratio - 1.0) > 1e-9:
+        raise ValueError("Split ratios must sum to one.")
+    uci_train, uci_remainder = train_test_split(
+        uci_clean, test_size=val_ratio + test_ratio, stratify=uci_clean["label"], random_state=RANDOM_SEED
+    )
+    uci_val, uci_test = train_test_split(
+        uci_remainder, test_size=test_ratio / (val_ratio + test_ratio),
+        stratify=uci_remainder["label"], random_state=RANDOM_SEED
+    )
+    return tuple(frame[SPLIT_COLS].reset_index(drop=True) for frame in (uci_train, uci_val, uci_test))
+
+
+def _split_record(df: pd.DataFrame) -> dict:
     return {
         "ids": df["id"].astype(str).tolist(),
         "n_total": int(len(df)),
-        "n_ham": int((df["label"] == "ham").sum()) if not df.empty else 0,
-        "n_spam": int((df["label"] == "spam").sum()) if not df.empty else 0,
+        "n_ham": int(df["label"].eq("ham").sum()),
+        "n_spam": int(df["label"].eq("spam").sum()),
     }
 
 
 def save_splits(splits: dict) -> None:
-    splits_path = Path(DATA_DIR) / "splits" / "split_ids.json"
-    splits_path.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
-        "random_seed": RANDOM_SEED,
-        "splits": {name: _split_summary(df) for name, df in splits.items()},
-    }
-    with open(splits_path, "w", encoding="utf-8") as fh:
-        json.dump(payload, fh, indent=2)
+    if set(splits) != set(SPLIT_KEYS):
+        raise ValueError("Splits must contain exactly the five architecture-defined partitions.")
+    _check_no_overlap(splits)
+    split_path = Path(DATA_DIR) / "splits" / "split_ids.json"
+    split_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"random_seed": RANDOM_SEED, "identity": "sha1-12", "splits": {key: _split_record(splits[key]) for key in SPLIT_KEYS}}
+    temporary = split_path.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(split_path)
 
-
-def _load_local_safe() -> pd.DataFrame:
+    source_frames = pd.concat([splits["uci_train"], splits["uci_val"], splits["uci_test"], splits["local_train"], splits["local_holdout"]], ignore_index=True)
+    rows = []
+    accounting = splits["uci_train"].attrs.get("data_accounting", {})
+    for (dataset, stage), counts in accounting.items():
+        for label in ("ham", "spam"):
+            rows.append({"section": "dataset", "name": dataset, "stage": stage, "label": label, "count": counts[f"n_{label}"]})
+        rows.append({"section": "dataset", "name": dataset, "stage": stage, "label": "all", "count": counts["n_total"]})
+    for source, group in source_frames.groupby("source", sort=True):
+        for label in ("ham", "spam"):
+            rows.append({"section": "source", "name": source, "stage": "cleaned", "label": label, "count": int(group["label"].eq(label).sum())})
+    for split_name in SPLIT_KEYS:
+        group = splits[split_name]
+        for label in ("ham", "spam"):
+            rows.append({"section": "split", "name": split_name, "stage": "split", "label": label, "count": int(group["label"].eq(label).sum())})
+    summary = pd.DataFrame(rows, columns=["section", "name", "stage", "label", "count"])
+    TABLES_DIR.mkdir(parents=True, exist_ok=True)
+    summary_path = TABLES_DIR / "data_summary.csv"
+    temporary_path = None
     try:
-        return load_local()
-    except NotImplementedError:
-        local_csv = Path(DATA_DIR) / "local" / "local_messages.csv"
-        if local_csv.exists():
-            return pd.read_csv(local_csv)
-        return pd.DataFrame(columns=SPLIT_COLS)
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", newline="", dir=TABLES_DIR,
+            prefix="data_summary.", suffix=".tmp", delete=False
+        ) as stream:
+            temporary_path = Path(stream.name)
+            summary.to_csv(stream, index=False, lineterminator="\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        temporary_path.replace(summary_path)
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
 
 
-def load_splits() -> dict:
-    splits_path = Path(DATA_DIR) / "splits" / "split_ids.json"
+def load_splits(uci_only: bool = False) -> dict:
     uci_df = _clean_dedup(load_uci())
-    local_df = _clean_dedup(_load_local_safe())
-
-    if not splits_path.exists():
+    if uci_only:
+        uci_train, uci_val, uci_test = _split_uci(uci_df)
+        empty = pd.DataFrame(columns=SPLIT_COLS)
+        return {
+            "uci_train": uci_train,
+            "uci_val": uci_val,
+            "uci_test": uci_test,
+            "local_train": empty.copy(),
+            "local_holdout": empty.copy(),
+        }
+    local_df = _clean_dedup(load_local())
+    split_path = Path(DATA_DIR) / "splits" / "split_ids.json"
+    if not split_path.exists():
         splits = make_splits(uci_df, local_df)
         save_splits(splits)
         return splits
-
-    with open(splits_path, "r", encoding="utf-8") as fh:
-        payload = json.load(fh)
-
-    if "splits" not in payload or not payload["splits"]:
+    payload = json.loads(split_path.read_text(encoding="utf-8"))
+    if payload.get("identity") != "sha1-12" or payload.get("random_seed") != RANDOM_SEED:
         splits = make_splits(uci_df, local_df)
+        print("Regenerating split IDs after the identity-policy migration.")
         save_splits(splits)
         return splits
-
-    saved = payload["splits"]
-    uci_indexed = uci_df.set_index("id", drop=False)
-    local_indexed = local_df.set_index("id", drop=False)
-
-    def _select(indexed_df: pd.DataFrame, ids: list[str]) -> pd.DataFrame:
-        if not ids or indexed_df.empty:
-            return pd.DataFrame(columns=SPLIT_COLS)
-        valid_ids = [item for item in ids if item in indexed_df.index]
-        if not valid_ids:
-            return pd.DataFrame(columns=SPLIT_COLS)
-        return indexed_df.loc[valid_ids, SPLIT_COLS].reset_index(drop=True)
-
-    return {
-        "uci_train": _select(uci_indexed, saved["uci_train"]["ids"]),
-        "uci_val": _select(uci_indexed, saved["uci_val"]["ids"]),
-        "uci_test": _select(uci_indexed, saved["uci_test"]["ids"]),
-        "local_train": _select(local_indexed, saved["local_train"]["ids"]),
-        "local_holdout": _select(local_indexed, saved["local_holdout"]["ids"]),
-    }
+    saved = payload.get("splits", {})
+    if set(saved) != set(SPLIT_KEYS):
+        raise ValueError("Saved split manifest has an invalid partition schema.")
+    expected = make_splits(uci_df, local_df)
+    if any(saved[key].get("ids") != expected[key]["id"].astype(str).tolist() for key in SPLIT_KEYS):
+        raise ValueError("Saved split IDs do not match current source data; regenerate using approved inputs.")
+    return expected

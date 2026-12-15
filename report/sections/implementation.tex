@@ -1,0 +1,12 @@
+\section{Implementation}
+\label{sec:implementation}
+
+The project is a Python package organized into data, text, models, evaluation, explanation, experiments, and application modules. Paths and reproducibility settings are centralized in \texttt{spamdetect.config}. Raw UCI and private inputs are excluded from version control; approved measured results and the final model are separate project outputs.
+
+The UCI loader downloads only from configured UCI endpoints, reuses a valid local cache, parses each tab-delimited record at its first separator, validates labels and non-empty text, and deterministically removes duplicate identities. Shared message identity is defined by NFC normalization, lowercase conversion, and whitespace collapse; \texttt{make\_id} stores the first 12 hexadecimal characters of SHA-1 over its UTF-8 representation. This identity supports repeatable duplicate checks and split persistence but does not protect message text from disclosure.
+
+Local dataset construction accepts only a reviewed handoff with the shared source and language categories. It checks required fields, labels, duplicate conflicts, privacy-pattern changes, and near-duplicate overlap before generating the two shared CSVs. Human provenance confirmation, exact-source verification, independent manual privacy review, and publication approval remain separate gates; the code cannot certify them.
+
+The text layer provides a Unicode-aware simple cleaner and a privacy-aware SMS cleaner. Module-level analyzer functions are passed to CountVectorizer or TfidfVectorizer so fitted vectorizers can be serialized. The shared \texttt{fit\_pipeline} fits the vectorizer only on training texts, applies any selected imbalance treatment to training features, and fits one of the scratch Multinomial Naive Bayes, Scikit-learn MultinomialNB, or Logistic Regression models. \texttt{predict\_df} reuses the fitted vectorizer and applies the fixed 0.5 spam-score threshold.
+
+Evaluation records confusion counts and class metrics. Experiments use the shared training and prediction pipeline. The final model script ranks validation-only candidates and retains an explicit human confirmation prompt before saving a final bundle. Token evidence is derived from fitted model contributions. The Streamlit application loads a saved bundle and does not retrain or store entered messages.

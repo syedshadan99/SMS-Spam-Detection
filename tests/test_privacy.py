@@ -42,6 +42,16 @@ def test_mixed_language() -> None:
     assert result == "Bhai <PHONE> par call karo ya <URL> kholo"
 
 
+def test_international_phone_formats_and_existing_placeholders() -> None:
+    text = "Dial +92-300-1234567 or 0092 321 7654321; call 021-12345678 <PHONE>"
+    assert anonymise(text) == "Dial <PHONE> or <PHONE>; call <PHONE> <PHONE>"
+
+
+def test_preserves_short_codes_and_replaces_iban() -> None:
+    text = "Send code 8300 to PK36SCBL0000001123456702"
+    assert anonymise(text) == "Send code 8300 to <ID>"
+
+
 def test_anonymise_file(tmp_path: Path) -> None:
     in_file = tmp_path / "raw.csv"
     out_file = tmp_path / "clean.csv"
