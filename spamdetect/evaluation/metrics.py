@@ -9,13 +9,22 @@ def _f1(precision: float, recall: float) -> float:
 
 
 def compute_metrics(y_true, y_pred) -> dict:
+    try:
+        true_values = list(y_true)
+        predicted_values = list(y_pred)
+    except TypeError as exc:
+        raise ValueError("y_true and y_pred must be one-dimensional sequences.") from exc
+    if len(true_values) != len(predicted_values):
+        raise ValueError("y_true and y_pred must have equal lengths.")
     tp = 0
     fp = 0
     tn = 0
     fn = 0
-    for yt, yp in zip(y_true, y_pred):
+    for yt, yp in zip(true_values, predicted_values):
         actual = int(yt)
         pred = int(yp)
+        if actual not in (0, 1) or pred not in (0, 1):
+            raise ValueError("Labels must be encoded as 0 (ham) or 1 (spam).")
         if actual == 1 and pred == 1:
             tp += 1
         elif actual == 0 and pred == 1:

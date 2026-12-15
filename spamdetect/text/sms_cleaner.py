@@ -1,25 +1,26 @@
 import re
+import unicodedata
 
 from spamdetect.data.privacy import anonymise
 
-TOKEN_RE = re.compile(r"<(?:PHONE|URL|EMAIL|ID|NUM)>|[a-z]+|\$|£")
+TOKEN_RE = re.compile(r"<(?:PHONE|URL|EMAIL|ID|NAME|NUM)>|[^\W_]+(?:['’][^\W_]+)*|[$£€₨]", re.UNICODE)
 
 
 def clean_sms(text: str) -> list[str]:
     if not text:
         return []
-    masked = anonymise(text)
-    lowered = masked.lower()
-    for tag in ("phone", "url", "email", "id"):
-        lowered = lowered.replace(f"<{tag}>", f"<{tag.upper()}>")
-    lowered = lowered.replace("$", " $ ").replace("£", " £ ")
-    lowered = re.sub(r"\brs\.?(?=\d)", "rs ", lowered)
-    parts = re.split(r"(<(?:PHONE|URL|EMAIL|ID)>)", lowered)
-    normalized = []
-    for part in parts:
-        if part in ("<PHONE>", "<URL>", "<EMAIL>", "<ID>"):
-            normalized.append(part)
+    text = str(text).replace("₨", " CURRENCYRUPEE ")
+    normalized = unicodedata.normalize("NFKC", text)
+    masked = anonymise(normalized)
+    output = []
+    for token in TOKEN_RE.findall(masked):
+        upper = token.upper()
+        if upper in {"<PHONE>", "<URL>", "<EMAIL>", "<ID>", "<NAME>", "<NUM>"}:
+            output.append(upper)
+        elif token.isdecimal():
+            output.append("<NUM>")
+        elif token.upper() == "CURRENCYRUPEE":
+            output.append("₨")
         else:
-            normalized.append(re.sub(r"\d+", " <NUM> ", part))
-    joined = " ".join(normalized)
-    return TOKEN_RE.findall(joined)
+            output.append(token.lower().replace("’", "'"))
+    return output

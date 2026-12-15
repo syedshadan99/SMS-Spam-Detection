@@ -41,3 +41,16 @@ def test_sms_cleaner_punctuation_empty_and_roman_urdu() -> None:
 def test_sms_cleaner_deterministic_for_training_and_demo() -> None:
     sample = "URGENT: Your OTP 991122 for £50 at www.bank.pk"
     assert clean_sms(sample) == clean_sms(sample)
+
+
+def test_sms_cleaner_preserves_mixed_words_apostrophes_and_currency() -> None:
+    tokens = clean_sms("4u don't pay ₨500 or rs 90. Email <EMAIL>")
+    assert "4u" in tokens
+    assert "don't" in tokens
+    assert "₨" in tokens
+    assert tokens.count("<NUM>") >= 2
+    assert "<EMAIL>" in tokens
+
+
+def test_simple_cleaner_supports_unicode_letters() -> None:
+    assert clean_simple("خوش آمدید, Bhai!") == ["خوش", "آمدید", "bhai"]

@@ -1,65 +1,44 @@
 import time
 
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import pandas as pd
 
+from spamdetect.config import RANDOM_SEED
 from spamdetect.data.splits import load_splits
 from spamdetect.evaluation.metrics import compute_metrics
-from spamdetect.evaluation.results_io import save_table
-from spamdetect.models.naive_bayes import MultinomialNaiveBayes
-from spamdetect.text.vectorize import build_vectorizer
-
-
-def _encode_labels(series) -> list[int]:
-    return [1 if str(val).strip().lower() == "spam" else 0 for val in series]
+from spamdetect.evaluation.results_io import metrics_row, save_figure, save_table
+from spamdetect.models.baselines import fit_pipeline, predict_df
 
 
 def main() -> None:
-    splits = load_splits()
+    splits = load_splits(uci_only=True)
     train_df = splits["uci_train"]
     val_df = splits["uci_val"]
-
-    y_train = _encode_labels(train_df["label"])
-    y_val = _encode_labels(val_df["label"])
-
+    y_true = val_df["label"].map({"ham": 0, "spam": 1}).to_numpy()
     rows = []
-    for cleaner in ["simple", "sms"]:
-        for features in ["bow", "tfidf"]:
-            start = time.perf_counter()
-            vectorizer = build_vectorizer(features, cleaner)
-            X_train = vectorizer.fit_transform(train_df["text"].tolist())
-            X_val = vectorizer.transform(val_df["text"].tolist())
+    for cleaner in ("simple", "sms"):
+        for features in ("bow", "tfidf"):
+            started = time.perf_counter()
+            pipeline = fit_pipeline(train_df, cleaner, features, "scratch_nb", {"alpha": 1.0}, "none", RANDOM_SEED)
+            prediction, _ = predict_df(pipeline, val_df)
+            metrics = compute_metrics(y_true, prediction)
+            row = metrics_row("e5_bow_vs_tfidf", "uci_val", cleaner, features, "scratch_nb", {"alpha": 1.0}, "none", metrics, time.perf_counter() - started)
+            row["vocab_size"] = len(pipeline["vectorizer"].vocabulary_)
+            rows.append(row)
 
-            model = MultinomialNaiveBayes(alpha=1.0)
-            model.fit(X_train, y_train)
-            y_pred = model.predict(X_val)
-            elapsed = time.perf_counter() - start
-
-            m = compute_metrics(y_val, y_pred)
-            rows.append(
-                {
-                    "experiment": "e5_bow_vs_tfidf",
-                    "split": "uci_val",
-                    "cleaner": cleaner,
-                    "features": features,
-                    "model": "scratch_nb",
-                    "imbalance": "none",
-                    "n_ham": m["n_ham"],
-                    "n_spam": m["n_spam"],
-                    "precision": round(m["precision"], 4),
-                    "recall": round(m["recall"], 4),
-                    "f1": round(m["f1"], 4),
-                    "macro_f1": round(m["macro_f1"], 4),
-                    "fp": m["fp"],
-                    "fn": m["fn"],
-                    "seconds": round(elapsed, 4),
-                    "vocab_size": len(vectorizer.vocabulary_),
-                }
-            )
-
-    df = pd.DataFrame(rows)
-    out_path = save_table(df, "e5_bow_vs_tfidf")
-    print(df.to_string(index=False))
-    print(f"Saved table to {out_path}")
+    frame = pd.DataFrame(rows)
+    save_table(frame, "e5_bow_vs_tfidf")
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    labels = [f"{row.cleaner}\n{row.features}" for row in frame.itertuples()]
+    ax.bar(labels, frame["f1"], label="Spam F1")
+    ax.set_ylim(0, 1.05)
+    ax.set_title("E5: Cleaner and feature comparison on UCI validation")
+    fig.tight_layout()
+    save_figure(fig, "e5_bow_vs_tfidf")
+    plt.close(fig)
+    print(frame.to_string(index=False))
 
 
 if __name__ == "__main__":
