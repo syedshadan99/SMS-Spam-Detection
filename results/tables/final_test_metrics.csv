@@ -1,0 +1,4 @@
+experiment,split,cleaner,features,model,params,imbalance,n_ham,n_spam,precision,recall,f1,macro_f1,fp,fn,seconds,selected_config
+final_test,uci_test,sms,bow,scratch_nb,"{""alpha"":0.5}",none,678,96,0.9484536082474226,0.9583333333333334,0.9533678756476685,0.9733629046135022,5,4,0.065605300000243,True
+final_test,uci_test,sms,bow,sklearn_nb,"{""alpha"":0.5}",none,678,96,0.9484536082474226,0.9583333333333334,0.9533678756476685,0.9733629046135022,5,4,0.3841469000003599,False
+final_test,uci_test,sms,tfidf,logreg,"{""C"":10.0}",none,678,96,1.0,0.8958333333333334,0.945054945054945,0.968867150419127,0,10,0.4766721000000871,False

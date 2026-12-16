@@ -1,3 +1,9 @@
-experiment,split,cleaner,features,model,imbalance,n_ham,n_spam,precision,recall,f1,macro_f1,fp,fn,seconds
-E1_uci_only,local_holdout,simple,bow,scratch_nb,none,7,13,1.0,0.8462,0.9167,0.8958,0,2,0.0243
-E2_uci_plus_local,local_holdout,simple,bow,scratch_nb,none,7,13,0.8125,1.0,0.8966,0.8119,3,0,0.0696
+experiment,split,cleaner,features,model,params,imbalance,n_ham,n_spam,precision,recall,f1,macro_f1,fp,fn,seconds,evaluation_source,fpr
+E1_uci_only,local_holdout,sms,bow,scratch_nb,"{""alpha"":0.5}",none,12,15,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.625,5,5,0.4798150000001442,all,
+E1_uci_only,local_holdout,sms,bow,scratch_nb,"{""alpha"":0.5}",none,0,15,,0.6666666666666666,,,0,5,0.0038118000002214103,local,
+E1_uci_only,local_holdout,sms,bow,scratch_nb,"{""alpha"":0.5}",none,12,0,,,,,5,0,0.0025918999999703374,synthetic_test,0.4166666666666667
+E1_uci_only,uci_test,sms,bow,scratch_nb,"{""alpha"":0.5}",none,678,96,0.9484536082474226,0.9583333333333334,0.9533678756476685,0.9733629046135022,5,4,0.5558874000003016,all,
+E2_uci_plus_synthetic,local_holdout,sms,bow,scratch_nb,"{""alpha"":0.5}",none,12,15,0.6521739130434783,1.0,0.7894736842105263,0.6447368421052632,8,0,0.5502768999999716,all,
+E2_uci_plus_synthetic,local_holdout,sms,bow,scratch_nb,"{""alpha"":0.5}",none,0,15,,1.0,,,0,0,0.0052387999999155,local,
+E2_uci_plus_synthetic,local_holdout,sms,bow,scratch_nb,"{""alpha"":0.5}",none,12,0,,,,,8,0,0.001833999999689695,synthetic_test,0.6666666666666666
+E2_uci_plus_synthetic,uci_test,sms,bow,scratch_nb,"{""alpha"":0.5}",none,678,96,0.9484536082474226,0.9583333333333334,0.9533678756476685,0.9733629046135022,5,4,0.6441224999998667,all,

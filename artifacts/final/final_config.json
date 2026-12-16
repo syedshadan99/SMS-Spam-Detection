@@ -1,0 +1,13 @@
+{
+  "cleaner": "sms",
+  "features": "bow",
+  "imbalance": "none",
+  "model_params": {
+    "alpha": 0.5
+  },
+  "model_type": "scratch_nb",
+  "seed": 42,
+  "selected_on": "uci_val",
+  "threshold": 0.5,
+  "trained_on": "uci_train+local_train"
+}
