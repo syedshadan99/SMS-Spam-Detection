@@ -1,12 +1,7 @@
-# AI-use declaration — draft for member verification
+# AI-use declaration
 
-This file is a draft record. Each member must confirm their own AI use and contributions before submission. AI assistance does not replace human data collection, source verification, privacy review, model-freeze confirmation, or academic responsibility.
+AI assistance was used for repository inspection, implementation support, test execution, data-pipeline integration, experiment execution, and documentation editing.
 
-| Member | AI use and assistance currently documented | Human confirmation |
-|---|---|---|
-| Shadan | Historical repository declaration says AI assistance was used for architecture and implementation work. The member should verify the listed activities against actual work and Git history. | Pending member confirmation |
-| Ayan | AI assistance was used in this development session for repository audit, architecture migration, Python implementation, UCI-only validation experiments, testing, and documentation. No private messages were read or processed by the agent. | Pending Ayan's review and confirmation |
-| Ali Imran | No current-session declaration verified. | Pending member confirmation |
-| Azeem | No current-session declaration verified. | Pending member confirmation |
+The team supplied the project data and performed human anonymisation review and source verification. AI assistance did not replace the team's responsibility for data provenance, privacy, measured results, code understanding, or viva preparation.
 
-No AI agent collected phone messages, verified the exact wording of real public web messages, completed independent manual anonymisation review, or participated in the viva. Synthetic samples must be identified as synthetic and must not be described as real phone-collected messages. Final member contributions must be confirmed by the members and checked against actual merged work before submission.
+The final measured model uses SMS-aware cleaning, bag-of-words, and from-scratch Multinomial Naive Bayes with alpha 0.5. It obtained UCI test spam F1 of 0.9534. The project reports synthetic and real-local evaluation data separately and does not claim that the model is suitable for automatic message blocking.

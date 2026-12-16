@@ -1,25 +1,26 @@
 id,text,label,source,language
-azeem_tricky_01,Your OTP for HBL Mobile login is 849201. Do not share this code with anyone. Valid for 5 minutes.,ham,azeem,en
-azeem_tricky_02,"Dear Customer, Rs. 4,500 has been debited from your Meezan Bank account on 13-Dec-2026. Available balance: Rs. 18,200.",ham,azeem,en
-azeem_tricky_03,Your Daraz order #89421039 has been dispatched and will be delivered today. Track your package here: [URL],ham,azeem,en
-azeem_tricky_04,TCS Alert: Your shipment CN 78492014 is out for delivery. Our rider [NAME] will contact you shortly on [PHONE].,ham,azeem,en
-azeem_tricky_05,"JazzCash: You have received Rs. 2,000 from [NAME] ([PHONE]). Your new balance is Rs. 3,450. TID: 0948271625.",ham,azeem,en
-azeem_tricky_06,8583 is your verification code for your Google Account. Do not forward this SMS to anyone.,ham,azeem,en
-ali_tricky_01,Your HBL Mobile OTP is 639104. Never share this one-time password with anyone. Valid for 5 minutes.,ham,ali,en
-ali_tricky_02,"UBL Alert: Rs. 3,200 has been debited from your account ending in <ID> on 13-Dec-2026. Available balance: Rs. 14,850.",ham,ali,en
-ali_tricky_03,Daraz: Your order <ID> is out for delivery today. Track your parcel at <URL>.,ham,ali,en
-ali_tricky_04,Leopards Courier: Shipment <ID> will be delivered today. Rider will call you from <PHONE>.,ham,ali,en
-ali_tricky_05,"EasyPaisa: You received Rs. 1,500 from <PHONE>. New balance is Rs. 4,200. Trx ID: <ID>.",ham,ali,en
-ali_tricky_06,492817 is your verification code for Google Account. Do not share this code with anyone.,ham,ali,en
-shadan_tricky_01,HBL: Rs 15000 has been debited from your a/c ending 4821 on 12-Dec. Available balance Rs 32500. Not you? Call <PHONE>,ham,shadan,en
-shadan_tricky_02,Meezan Bank: Aap ke account se Rs 3200 ATM withdrawal hua hai. Balance Rs 18700. Shukriya,ham,shadan,roman_ur
-shadan_tricky_03,Your OTP for login is 482916. Do not share it with anyone. Valid for 5 minutes,ham,shadan,en
-shadan_tricky_04,JazzCash: Aap ka OTP code 731502 hai. Isay kisi ke sath share na karein. Valid for 3 minutes,ham,shadan,mixed
-shadan_tricky_05,Easypaisa: You received Rs 5000 from <PHONE>. TID <ID>. New balance Rs 8200,ham,shadan,en
-shadan_tricky_06,UBL Digital: Aap ke account mein Rs 40000 credit hue hain. Ref <ID>. Shukriya,ham,shadan,roman_ur
-shadan_tricky_07,TCS: Your parcel <ID> is out for delivery today. Rider will call you from <PHONE>,ham,shadan,en
-shadan_tricky_08,Leopards Courier: Aap ka parcel <ID> kal deliver hoga. Tracking <URL>,ham,shadan,mixed
-shadan_tricky_09,Daraz: Your order <ID> has been shipped and will arrive in 2-3 days. Track at <URL>,ham,shadan,en
-shadan_tricky_10,Daraz: Aap ka order deliver karne ke liye rider <PHONE> aap se rabta karega. Cash on delivery Rs 2450,ham,shadan,mixed
-shadan_tricky_11,"Alfalah: Card ending 7733 used for Rs 6800 at a retail store on 12-Dec. If not you, block via app or call <PHONE>",ham,shadan,en
-shadan_tricky_12,Your verification code is 905247. Use it to complete your payment of Rs 1500. Never share this code,ham,shadan,en
+141ee53216eb,"URGENT: Rs 45,000 debited from your account via ATM. If not done by you, call the number on the back of your card.",ham,tricky,en
+4306e5cb4d2e,Your OTP is 719364. Never share this code. Our staff will never ask for it. Valid 3 min.,ham,tricky,en
+7cde3a7dc2e1,Your account has been temporarily blocked after 3 wrong PIN attempts. Visit a branch with CNIC or reset via the official app.,ham,tricky,en
+efe918076b20,Verify your delivery address: Reply 1 to confirm or visit <URL> to change. Parcel arrives tomorrow.,ham,tricky,en
+47bb9e17090e,Click <URL> to download your e-statement for November. Password is your date of birth.,ham,tricky,en
+0738799f865e,"URGENT reminder: your electricity bill of Rs 11,230 is overdue. Pay by 20-Dec to avoid late fee.",ham,tricky,en
+9edbe1882351,"Dear customer, your debit card has been blocked at your request. Call helpline to unblock.",ham,tricky,en
+b6bd71ce47af,"Verify this login: new device Chrome, Islamabad. If this was you, ignore. If not, secure your account in the app.",ham,tricky,en
+d742dbf6fb44,Your cash on delivery order needs confirmation. Reply YES to confirm else it will be cancelled.,ham,tricky,en
+049cae7f40ad,Account update: your registered mobile number has been changed successfully. Not you? Visit the nearest branch immediately.,ham,tricky,en
+a7173ca94cdb,"ALERT: Rs 3,200 credited to your account by <NAME>. Balance Rs 9,880.",ham,tricky,en
+2fcd584bd055,Your KYC expires on 31-Dec. Visit any branch with original CNIC to renew. We never send links for this.,ham,tricky,en
+f14ae5e3539d,Your package could not be delivered. Click <URL> to rebook delivery slot. Tracking <ID>.,ham,tricky,en
+f1e462ab648b,Urgent: attendance below 75%. Meet your advisor before Friday to avoid being barred from exams.,ham,tricky,en
+043f10ab7925,Your SIM verification is complete. Thank you for visiting our franchise.,ham,tricky,en
+a1ad43ff58f5,"OTP 205583 for login. Expires in 2 minutes. Do not share. If you did not try to log in, change your password.",ham,tricky,en
+67f2c69a8495,Aap ka account verify ho gaya hai. Ab aap app me login kar sakte hain. Shukriya.,ham,tricky,roman_ur
+cfeb884f5743,"Urgent: Your credit card payment of Rs 22,400 is due tomorrow. Minimum due Rs 2,240. Pay in app to avoid charges.",ham,tricky,en
+c8ed7a4ef54d,Click <URL> to track your parcel live. Delivery by 6 PM.,ham,tricky,en
+6c0c6e6387d0,Aap ka kal ka ticket cancel kar diya gaya hai as per request. Refund 5-7 din me account me aa jayega.,ham,tricky,mixed
+3b1e1a151baa,"Security alert: password changed on your account. If you did this, no action needed.",ham,tricky,en
+371be4587aaf,"Blocked: transaction of Rs 150,000 was declined as it exceeds your daily limit. Contact branch to raise limit.",ham,tricky,en
+e09c5739de86,"Your loan installment Rs 7,500 is due on 25-Dec. Pay at any branch or in the app to avoid penalty.",ham,tricky,en
+c6dbe1390599,Verify your admission documents at the registrar office by 28-Dec. Bring originals.,ham,tricky,en
+1c4ce3984c02,Urgent weather alert: heavy fog expected tonight on the motorway. Please drive carefully.,ham,tricky,en

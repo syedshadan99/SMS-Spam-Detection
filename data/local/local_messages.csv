@@ -1,61 +1,88 @@
 id,text,label,source,language
-azeem_01,"Congratulations! You have been selected for a Rs. 25,000 cash grant under the Government Support Program. Call [PHONE] immediately to claim.",spam,azeem,en
-azeem_02,URGENT: Your bank account will be suspended today. Update your biometric verification and PIN now at [URL] to avoid blocking.,spam,azeem,en
-azeem_03,"You have won Rs. 50,000 in the Jeeto Pakistan lucky draw! Send your CNIC and address on WhatsApp [PHONE] to receive your prize.",spam,azeem,en
-azeem_04,"Earn Rs. 5,000 daily working from home using your mobile phone! No experience required. Contact [PHONE] for details.",spam,azeem,en
-azeem_05,"JazzCash Loan Offer: An instant loan of Rs. 15,000 has been approved for your number. Click [URL] to transfer funds now.",spam,azeem,en
-azeem_06,FREE 50GB 4G Internet for 30 days! Dial *999# or visit [URL] to activate this limited-time offer.,spam,azeem,en
-azeem_07,"Your international parcel is held at Pakistan Customs. Pay Rs. 1,500 clearance fee via [URL] within 24 hours.",spam,azeem,en
-azeem_08,"EasyPaisa Lucky Winner! Your mobile number won Rs. 20,000 in our monthly draw. Call helpline [PHONE] to claim.",spam,azeem,en
-azeem_09,"Need urgent cash without any documents? Get up to Rs. 50,000 approved in 5 minutes. Download our app here: [URL]",spam,azeem,en
-azeem_10,"Affordable Housing Scheme Islamabad! Book your residential plot on easy monthly installments of Rs. 5,000. Call [PHONE] now.",spam,azeem,en
-azeem_11,"Hey, what time are we heading to university tomorrow? Let me know so we can go together.",ham,azeem,en
-azeem_12,Mom asked me to remind you to pick up yogurt and bread on your way back home.,ham,azeem,en
-azeem_13,"Hi [NAME], are we still meeting at 5 PM today for the group project discussion?",ham,azeem,en
-azeem_14,"Please send me today's lecture notes on WhatsApp, we have a quiz tomorrow morning.",ham,azeem,en
-azeem_15,I have reached home safely. I will call you after having dinner.,ham,azeem,en
-ali_01,"Mubarak ho! Aap ka JazzCash account Rs. 30,000 ke inaam ke liye select hua hai. Apna CNIC aur PIN <PHONE> par bhejein.",spam,ali,roman_ur
-ali_02,URGENT: Your Meezan Bank ATM card has been blocked due to incomplete biometric verification. Visit <URL> immediately.,spam,ali,en
-ali_03,"BISP Ehsaas Program: Aap ke Rs. 25,000 ki qist jari ho gayi hai. Abhi <PHONE> par call kar ke tasdeeq karein.",spam,ali,roman_ur
-ali_04,FREE 100GB Zong 4G data for 30 days! Dial *786# or open <URL> before midnight to activate.,spam,ali,en
-ali_05,"EasyPaisa Loan Alert: Get Rs. 20,000 instant cash loan in 3 minutes with zero paperwork. Apply now at <URL>.",spam,ali,en
-ali_06,"Aap ka number lucky draw mein Rs. 50,000 jeet chuka hai! Prize claim karne ke liye <PHONE> par WhatsApp karein.",spam,ali,mixed
-ali_07,Pakistan Post: Your parcel could not be delivered due to unpaid Rs. 950 customs fee. Pay online at <URL>.,spam,ali,en
-ali_08,"Ghar baithe rozana Rs. 4,000 kamayein! Sirf mobile use karein, koi experience zaroori nahi. Contact <PHONE>.",spam,ali,roman_ur
-ali_09,"Sasta Plot Scheme Rawalpindi! 5 Marla plot sirf Rs. 8,000 mahana qist par. Booking ke liye <PHONE> par rabta karein.",spam,ali,mixed
-ali_10,FINAL NOTICE: Your electricity meter will be disconnected today due to overdue bill. Pay immediately via <URL>.,spam,ali,en
-ali_11,"Bhai aaj 3 baje lab ke bahar milte hain, assignment submit karni hai.",ham,ali,roman_ur
-ali_12,Can you bring the AI lab printout when you come to university tomorrow morning?,ham,ali,en
-ali_13,Ammi keh rahi hain wapsi par doodh aur roti lete aana.,ham,ali,roman_ur
-ali_14,Class has been shifted from room 204 to CS Lab 3 at 11:30 AM today.,ham,ali,en
-ali_15,"Main ghar pohanch gaya hoon, shaam ko call karta hoon.",ham,ali,roman_ur
-shadan_01,Congratulations! Aap ka JazzCash inaam Rs 50000 nikla hai. Claim karne ke liye click karein <URL>,spam,shadan,mixed
-shadan_02,Dear customer your Easypaisa account is blocked. Verify now at <URL> to avoid suspension,spam,shadan,en
-shadan_03,BISP 8171 se mubarak ho! Aap ki Rs 25000 ki qist approve ho gayi hai. Abhi apna CNIC <ID> bhejein <URL>,spam,shadan,roman_ur
-shadan_04,Ehsaas Kafalat Program: You have been selected for Rs 12000 cash. Register at <URL> today,spam,shadan,en
-shadan_05,Mubarak ho! Aap ne Jeeto Pakistan ki lottery mein car jeeti hai. Rabta karein <PHONE>,spam,shadan,roman_ur
-shadan_06,"You won 1,000,000 PKR in the Mobilink lucky draw. Call <PHONE> to claim your prize now",spam,shadan,en
-shadan_07,Instant loan Rs 100000 sirf 5 minute mein bina guarantee. Apply karein <URL>,spam,shadan,roman_ur
-shadan_08,Urgent loan approved! Get up to PKR 500000 with no documents. Click <URL>,spam,shadan,en
-shadan_09,Aap ka JazzCash account band hone wala hai. Fori tor par PIN update karein <URL>,spam,shadan,roman_ur
-shadan_10,Your Easypaisa wallet has received Rs 45000 by mistake. Please return to <PHONE> or click <URL>,spam,shadan,en
-shadan_11,Ehsaas Rashan Riayat: Aap ko Rs 10000 milenge. Form fill karein <URL> aur apna ID <ID> likhein,spam,shadan,mixed
-shadan_12,BISP Alert: Your payment is on hold. Verify your biometric at <URL> within 24 hours,spam,shadan,en
-shadan_13,Congratulations lucky winner! Aap ka number Samsung Galaxy ke liye select hua hai. Call <PHONE>,spam,shadan,mixed
-shadan_14,Dear user your SIM will be blocked in 2 hours. Send your CNIC <ID> to <PHONE> for verification,spam,shadan,en
-shadan_15,Bhai sirf Rs 500 invest karo aur 1 hafte mein Rs 5000 kamao. Join karein <URL>,spam,shadan,roman_ur
-shadan_16,Your bank account is suspended due to suspicious activity. Login at <URL> to restore access,spam,shadan,en
-shadan_17,Aap ko Daraz ki taraf se Rs 20000 ka voucher mila hai. Claim karein <URL> warna expire ho jayega,spam,shadan,mixed
-shadan_18,Free 50GB internet package activate karne ke liye <URL> par click karein. Limited offer!,spam,shadan,mixed
-shadan_19,Jazz lucky draw winner! Aap ne Rs 75000 jeete hain. Processing fee Rs 2000 bhejein <PHONE>,spam,shadan,roman_ur
-shadan_20,Earn PKR 3000 daily from home. No experience needed. WhatsApp <PHONE> or visit <URL>,spam,shadan,en
-shadan_21,Assalam o alaikum kal ki meeting 10 baje hai. Please report ready rakhna,ham,shadan,mixed
-shadan_22,Hey are you coming to the library today? I have the notes for the midterm,ham,shadan,en
-shadan_23,Bhai main raste mein hoon 15 minute mein pohanch jaunga,ham,shadan,roman_ur
-shadan_24,Dear students the CS-301 assignment deadline is extended to Friday. Submit on the portal,ham,shadan,en
-shadan_25,Ammi ne kaha hai ke shaam ko ghar jaldi aa jana. Mehmaan aa rahe hain,ham,shadan,roman_ur
-shadan_26,Please send me the project report by 5 PM today. Thanks,ham,shadan,en
-shadan_27,Kal ka lecture cancel hai. Next class Monday ko hogi insha Allah,ham,shadan,mixed
-shadan_28,Yaar mujhe apna email <EMAIL> pe CV bhej dena. HR ko forward karna hai,ham,shadan,mixed
-shadan_29,Happy birthday! Allah aap ko hamesha khush rakhe. Dinner kal hamari taraf se,ham,shadan,mixed
-shadan_30,Office timing kal se 9 se 5 hogi. Please be on time. Regards HR,ham,shadan,mixed
+a60381b63dc0,"Mubarak ho! Aap ka BISP Kafaalat ka 2nd installment Rs 14,500 approve ho gaya hai. Wasooli ke liye is number par call karein: <PHONE>",spam,synthetic,roman_ur
+17608036220d,"Congrats!! Aap ne Easypaisa lucky draw me Rs 75,000 jeet liye hain. Claim karne k liye apna CNIC aur account no <PHONE> par WhatsApp karein.",spam,synthetic,mixed
+eb70b6be7cb3,JazzCash: Your account is on hold due to incomplete verification. Send the 6-digit code you just received to our agent to reactivate.,spam,synthetic,en
+2fec5b81d96a,PTA ki taraf se akhri warning: aap ki SIM 24 ghanton me block ho jaye gi. Biometric verify karne k liye <PHONE> par rabta karein.,spam,synthetic,roman_ur
+3d0059abbcc5,"Your parcel is held at customs. Pay Rs 2,350 clearance fee here to release delivery: <URL>",spam,synthetic,en
+14b011784558,"Instant loan Rs 50,000 bina guarantor ke! Sirf CNIC chahiye. Approval in 5 min. Apply now <URL>",spam,synthetic,mixed
+f5de3946dfd0,Ghar baithe online kaam karein aur roz Rs 3000 se 5000 kamayen. Sirf mobile chahiye. Abhi WhatsApp karein <PHONE>,spam,synthetic,roman_ur
+3d9859fd793a,"Double your money in 7 days! Invest Rs 10,000 get Rs 20,000. Limited slots. Reply YES to join.",spam,synthetic,en
+49936fc8bd6a,"Bhai ghalti se mera WhatsApp code aap ke number par chala gaya hai, plz bhej do jaldi. Urgent hai",spam,synthetic,roman_ur
+a037392acecc,FREE 20GB internet for 30 days! Activate your bonus now by dialing *555*1#. Offer expires tonight: <URL>,spam,synthetic,en
+252be55f4e60,"Dear winner, aap ka number UK National Lottery me select hua hai. Prize 500,000 GBP. Contact claim agent <NAME> at <PHONE>",spam,synthetic,mixed
+9ba741ed13eb,"SECURITY NOTICE: Unusual login on your mobile banking. If this wasnt you, confirm your PIN at <URL> immediately.",spam,synthetic,en
+dd00e59ba89f,Aap ka bank account block hone wala hai. Abhi apna ATM card number aur PIN is link par update karein <URL>,spam,synthetic,roman_ur
+6680f22e792b,You have won a brand new iPhone 15! Call <PHONE> now to claim. Hurry!,spam,synthetic,en
+0bae230fb9af,"Ehsaas Emergency Cash program me aap ka naam aaya hai. Rs 12,000 hasil karne ke liye CNIC number 7766 par bhejein.",spam,synthetic,roman_ur
+0b19d1ad478b,URGENT: Aap ki Easypaisa app ka account suspend ho gaya. Reply with your MPIN to unlock.,spam,synthetic,mixed
+40ddc6cc9472,"Earn 3% daily with our USDT mining pool. Join the Telegram group <URL> and start with just Rs 5,000.",spam,synthetic,en
+9e4091c57f3f,Aap ka gift voucher Rs 5000 ka tayyar hai. Shopping k liye link kholein: <URL>,spam,synthetic,roman_ur
+09b70da6ceec,NADRA update: Your CNIC is expiring. Renew online today to avoid a fine: <URL>,spam,synthetic,en
+ac8865cd34a1,"Jeeto Pakistan style inaam! Aap ka number select hua hai, motorcycle jeetne k liye <PHONE> par call karen. Offer aaj tak.",spam,synthetic,mixed
+790faac59ccb,Dear customer your electricity bill is overdue. Power will be disconnected tonight. Pay now: <URL>,spam,synthetic,en
+0539da85d44e,"Salam, main FBR se bol raha hoon. Aap ka tax refund Rs 38,000 pending hai. Apna account number bhej dein.",spam,synthetic,roman_ur
+2bad294e569e,"Congratulations <NAME>! You were selected for a Rs 100,000 Benazir grant. Reply with CNIC to 7766.",spam,synthetic,en
+7f99763bb6d5,Sirf Rs 30 me 5GB! Abhi *555*1# dial karein. Lucky customers ko extra balance milega. Offer limited hai.,spam,synthetic,roman_ur
+33ff382d008d,"Aap ke account se Rs 49,999 transfer hui hai. Agar ye aap ne nahi ki to is link par cancel karein <URL>",spam,synthetic,mixed
+d597b7ba179d,"Part-time job: earn Rs 8,000 per day liking videos. No experience needed. Contact HR on WhatsApp <PHONE>",spam,synthetic,en
+b98d94b59d7b,Aap ki SIM par 1 million ka inaam nikla hai. Tax jama karwane k liye Easypaisa karein <PHONE>,spam,synthetic,roman_ur
+5d934e651449,Your Netflix payment failed. Update billing details within 12 hours: <URL>,spam,synthetic,en
+5219106bfae7,"FINAL NOTICE: Your visa application needs a fee of Rs 12,000. Pay today or application will be cancelled. Reply for account details.",spam,synthetic,en
+fc2cadcdcb7a,Hamare paas Dubai ke visas available hain. Sirf 2 din me tayyar. Rabta karein <PHONE>,spam,synthetic,roman_ur
+6c1101a24b55,"Dear user, aap ka bank KYC expire ho gaya hai. Is link par verify karein warna account freeze: <URL>",spam,synthetic,mixed
+6bdcc14ecd7f,"Mubarak! Aap ko Qurandazi me Rs 60,000 ka inam mila hai. Claim k liye apna ID card bhej kar <PHONE> par message karein",spam,synthetic,roman_ur
+bcd2fe85e345,"Hi, this is an automated message. Your package could not be delivered. Reschedule at <URL> and pay Rs 90 redelivery fee.",spam,synthetic,en
+7877acc7b851,"Get approved for a credit card today! No documents, 0% markup. Reply CARD to 5599.",spam,synthetic,en
+a15cc628e03a,"Agent se milein! Plot sirf 5 lakh me, 10% down payment. Limited files baqi hain. Call <PHONE>",spam,synthetic,roman_ur
+ae8cdc3201e0,Aap ka 4G offer expire ho raha hai. Renew via <URL> and win free minutes!!,spam,synthetic,mixed
+9c1658dcf4b2,"Your account will be charged Rs 4,999 for a subscription. To cancel call <PHONE> immediately.",spam,synthetic,en
+eff9a0ae1b2f,Aap ki car ki lucky draw me nikli hai! Prize lene k liye pehle Rs 2000 processing fee bhejein.,spam,synthetic,roman_ur
+99f98844b097,"Dear sir your data usage is high. Click <URL> to claim a refund of Rs 1,200.",spam,synthetic,en
+3bd4769c82ce,ASSALAM O ALAIKUM. Hamari company me urgent hiring hai. Salary 60k+. Interview ke liye reply karein YES.,spam,synthetic,mixed
+437a6d3ca00f,"Rs 2,500.00 debited from your account ending 4471 at a retail outlet on 12-Dec. Avl bal Rs 18,320.00. Call helpline if not you.",ham,synthetic,en
+c2f394e543cc,Your OTP for online payment is 482910. Valid for 5 minutes. Do not share with anyone.,ham,synthetic,en
+336028fff3a3,"Aap ke account me Rs 15,000 jama ho gaye hain. Maujooda balance Rs 31,200. Shukriya.",ham,synthetic,roman_ur
+ecdcefede0b3,Your 10GB monthly package has been activated and will expire on 20-Jan. Balance: Rs 45.30.,ham,synthetic,en
+ddf3b037a0f9,"Dear student, the mid-term timetable has been uploaded on the portal. Check <URL> for details.",ham,synthetic,en
+1260661f7131,"Your parcel with tracking ID <ID> is out for delivery today. Please keep Rs 1,850 ready for COD.",ham,synthetic,en
+256c5f54791f,"Your gas bill for November is Rs 3,420. Due date: 28-Dec. Pay via your banking app or any branch.",ham,synthetic,en
+c5e5732f4386,Reminder: kal subah 10 baje aap ka dentist appointment hai. Reply CANCEL to cancel.,ham,synthetic,mixed
+6bd9735eb193,Fee challan for Spring semester is now available. Last date without fine: 05-Jan. Visit <URL>.,ham,synthetic,en
+cd80a5ce1421,"Hi, this is a reminder that your library book is due tomorrow. Please return or renew.",ham,synthetic,en
+8c68deed2515,"Aap ka electricity bill Rs 8,740 hai. Akhri tareekh 30 December. Barae meherbani waqt par ada karein.",ham,synthetic,roman_ur
+320ed5ed6ee4,Your call balance is low (Rs 8.20). Recharge to keep enjoying services.,ham,synthetic,en
+13bb74677176,"Your card ending 9021 was used for Rs 12,000 ATM withdrawal. If not you, block it via the app.",ham,synthetic,en
+6320f596bcac,Thanks for banking with us. Your cheque book request has been received. Delivery in 5-7 working days.,ham,synthetic,en
+4c6230452382,"Hello, aap ka order #<ID> dispatch ho gaya hai. Track kariye: <URL>",ham,synthetic,mixed
+98159feeea27,"Class tomorrow shifted to Room 14, 11:30 AM. - Dr. <NAME>",ham,synthetic,en
+e725b19afa14,"Your mobile bill of Rs 1,120 is due on 3rd Jan. Thank you for being with us.",ham,synthetic,en
+4ebe7ac41abe,"Meeting 5 baje hai, please time par aa jayen. Agenda email kar diya hai.",ham,synthetic,mixed
+9aecad981edd,"Your internet package renews tomorrow. Please keep Rs 2,499 available in your account.",ham,synthetic,en
+762919697dd6,Your flight is on time. Check-in closes 60 mins before departure. Booking ref <ID>.,ham,synthetic,en
+892c90bf8c71,ARY JEETO PAKISTAN K show me apne is <PHONE> se 8038per SMS kiya tha Qrandzi me ap ki 1adad bike or 5lakh cash nikla he ap is no 0303769xxxx pr call karen,spam,local,roman_ur
+fb58e55ae6a1,BENAZIR INCOME support ki taraf se apko Rs.25200 mubarek ho.apka ye number0323759xxxx BISP mein Register tha.ap is number per 0306709xxxx rabita karen..,spam,local,roman_ur
+cc51f9c3d2f8,"CONGRATS! YOUR MOBILE NUMER HAS WON 500,00 POUNDS IN THE 2018 PEPSI PROMO. TO CLAIM YOUR PRIZE. SEND UR NAME, AGE AND MOBILE NUMBER TO: <EMAIL>",spam,local,en
+ae6edd56247a,"Mubarak ho! Aap ke BISP account mein Rs 25,000 ki raqam jari ho gayi hai. Raqam wasool karne ke liye is number par rabta karein: 0301-XXXXXXX. Benazir Income Support Programme",spam,local,mixed
+018609a1efc5,"BISP 8171: Your Kafaalat payment of Rs 10,500 is pending. Pay Rs 1,500 registration fee via Easypaisa to 0345-XXXXXXX within 24 hours to receive your amount.",spam,local,en
+ddd223ed6ced,Aap ka naam Ehsaas program mein shamil kar liya gaya hai. Apna CNIC number aur SMS mein aane wala code bhejein taake aap ki raqam aap ke JazzCash account mein bhej di jaye.,spam,local,roman_ur
+38fbd65a2b90,"Benazir income sport program ghr ghr sarway ka thet apko ,30000 mobarek ho. Apka number BSIP mein register tha. Ap apana CNIC card or form lekr <PHONE> call kerin",spam,local,roman_ur
+a76e34c73d90,"Benazir Income support ki taraf se ghr ghr sarvey k that apka 30,000 manzoor howa ha apka yea no. <PHONE> register he pls call me this No. <PHONE>",spam,local,roman_ur
+c7e77e60ee39,"Mubarak ho! BISP qurandazi mein aap ka Rs. 25,000 inaam nikla hai. Rabta karein 03xx…",spam,local,roman_ur
+8130b3207853,"Aap ki Kafaalat raqam block ho gayi hai. Unblock ke liye Rs. 1,000 Easypaisa karein.",spam,local,roman_ur
+0aa1e44c5b94,JEETO PAKISTAN lucky draw me aap ne hissa liya. Ap ko mubarakbad di jati hai k ap 50000 ki raqam jeet chuke hain. Abhi is number par contact karain 03xxxxxxxxx.,spam,local,roman_ur
+c9bead8e91df,"Mubarak! Aap ka number Jazz lucky draw mein Rs 50,000 aur Honda CD-70 ka inaam jeet chuka hai. Inaam hasil karne ke liye Rs 3,000 tax Easypaisa karein: 0333-XXXXXXX",spam,local,roman_ur
+3ceef1c66ed9,"Congratulations! Your Rs. 25,000 assistance grant is approved. Call this number to receive your payment.",spam,local,en
+17d132290113,"Congratulations! Your Rs.12,000 aid has been approved under the Ehsas Kafalat Program or Benazir Income Support Program.",spam,local,en
+5054d5c11c9b,"Mubarak ho, your number has won a motorcycle and Rs 50,000 in our draw.",spam,local,mixed
+db86373ad933,Salam. Plumber kal subah 9 baje aayega. Please gate khula rakhein.,ham,synthetic_test,mixed
+6154645f57e8,Tuition fee received for December. Receipt no <ID>. Thank you.,ham,synthetic_test,en
+e403b3566b90,Your lab report is ready. Collect it from the counter or view it at <URL>.,ham,synthetic_test,en
+e224be892db4,"Hi <NAME>, your haircut is booked for Sat 4pm. Reply C to cancel.",ham,synthetic_test,en
+53a87b201be0,Kal subah 9 se dopehar 1 baje tak maintenance ki wajah se aap ke ilaqe me bijli band rahegi.,ham,synthetic_test,roman_ur
+288f0fbd902b,Order ready for pickup at Counter 3. Please bring this message.,ham,synthetic_test,en
+7c67c6d85d36,"Exam hall changed to Block C, Room 202. Report 15 mins early. Bring your student card.",ham,synthetic_test,en
+1feebe52b793,"Your ride is arriving in 2 min. Driver: white Suzuki, plate ends 77.",ham,synthetic_test,en
+14586c01860b,Water tanker scheduled for Tuesday between 2 and 4 pm. Please keep the tank cover open.,ham,synthetic_test,en
+e81b5742f72a,Package left with the guard at your gate. Photo: <URL>,ham,synthetic_test,en
+1c85a7b6240a,"Thank you for your payment of Rs 6,500. Your admission is confirmed for Batch 2027.",ham,synthetic_test,en
+6d7c8d9cf7db,Appointment confirmed with Dr. <NAME> on 22-Dec at 5:15 PM. Please arrive early for registration.,ham,synthetic_test,en
