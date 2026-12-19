@@ -1,0 +1,1 @@
+Optional GSAP 3.13.0 local distribution: place gsap.min.js here using the setup command in app/README.md. CSS animations work without it. No runtime CDN request is made. Retain upstream license notices.

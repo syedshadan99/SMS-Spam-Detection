@@ -1,8 +1,7 @@
 import streamlit as st
-
 import compare_tab
 import info_panels
-import why_panel
+from ui import theme, intro, detector
 from spamdetect.config import FINAL_BUNDLE_PATH
 from spamdetect.explain.token_evidence import explain_message
 from spamdetect.models.model_io import load_bundle
@@ -13,49 +12,36 @@ def get_bundle():
     return load_bundle(FINAL_BUNDLE_PATH)
 
 
-def main() -> None:
-    st.set_page_config(page_title="SMS Spam Detector", layout="wide")
-    st.title("SMS Spam Detector")
-    st.caption("Educational decision support only. Predictions may be wrong; messages are never blocked or stored.")
-
-    detector, compare, safety, about = st.tabs(["Detector", "Compare models", "Safety", "About"])
-    with detector:
-        st.write("Use an illustrative example or type a message. Avoid entering private information.")
-        if "sms_input" not in st.session_state:
-            st.session_state["sms_input"] = ""
-        cols = st.columns(3)
-        for col, sample in zip(cols, info_panels.SAMPLES[:3]):
-            if col.button(sample[0], key=f"sample_{sample[0]}"):
-                st.session_state["sms_input"] = sample[1]
-        cols = st.columns(3)
-        for col, sample in zip(cols, info_panels.SAMPLES[3:]):
-            if col.button(sample[0], key=f"sample_{sample[0]}"):
-                st.session_state["sms_input"] = sample[1]
-        text = st.text_area("SMS message", key="sms_input", height=130)
-        st.caption(f"Characters: {len(text)} / {info_panels.MAX_INPUT_CHARS}")
-        if st.button("Analyze", type="primary"):
-            error = info_panels.validate_input(text)
-            if error:
-                st.warning(error)
-            else:
-                try:
-                    bundle = get_bundle()
-                except FileNotFoundError as exc:
-                    st.error(str(exc))
-                    st.code("python experiments/freeze_final_model.py\nstreamlit run app/streamlit_app.py")
-                    return
-                explanation = explain_message(bundle, text)
-                label = explanation["label"].upper()
-                st.subheader(f"Prediction: {label}")
-                st.write(f"Model spam score (not a guaranteed probability): **{explanation['spam_probability']:.4f}**")
-                st.write(f"Model: `{bundle.get('model_type')}` | Cleaner: `{bundle.get('cleaner')}` | Features: `{bundle.get('features')}`")
-                why_panel.render(explanation)
-    with compare:
+def main():
+    st.set_page_config(page_title="SpamSense | SMS intelligence", page_icon="🛡️", layout="wide")
+    theme.apply()
+    stage = st.session_state.setdefault("ff_stage", "splash")
+    if stage != "app":
+        intro.render(stage)
+        return
+    with st.sidebar:
+        theme.brand()
+        st.markdown('<div class="ff-nav-label">WORKSPACE</div>', unsafe_allow_html=True)
+        page = st.session_state.setdefault("ff_page", "Detector")
+        for destination, icon in [("Detector", "◈"), ("Model insights", "▥"), ("Safety", "◇"), ("About", "◎")]:
+            if st.button(f"{icon}   {destination}", key=f"nav_{destination}", type="primary" if page == destination else "secondary", use_container_width=True):
+                st.session_state["ff_page"] = destination
+                st.rerun()
+        st.divider()
+        st.caption("CS-344L · Group 12\n\nEducational AI demonstration")
+        if st.button("View introduction", key="ff_replay"):
+            st.session_state["ff_stage"] = "onboarding"
+            st.rerun()
+    if page == "Detector":
+        detector.render(get_bundle, explain_message)
+    elif page == "Model insights":
         compare_tab.render()
-    with safety:
+    elif page == "Safety":
         info_panels.render_safety()
-    with about:
+    else:
         info_panels.render_about()
+    st.divider()
+    st.caption("SpamSense · Academic SMS Spam Detection System · Predictions are decision support, not guaranteed protection.")
 
 
 if __name__ == "__main__":

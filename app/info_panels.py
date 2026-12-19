@@ -21,14 +21,16 @@ def validate_input(text: str) -> str | None:
 
 
 def render_safety() -> None:
-    st.subheader("Safety")
+    st.title("Awareness comes first.")
+    st.caption("Responsible AI / Safety")
     st.info("Model predictions can be wrong. A legitimate bank alert, OTP or delivery message may be classified as spam.")
-    st.write("This demonstration does not block or delete messages. Text entered here is not stored or sent to a service.")
+    st.write("This demonstration does not block or delete messages. Avoid sensitive information. Text is processed by the Streamlit server and held temporarily in session state; this frontend does not persist it to disk.")
     st.write("The displayed score is a model spam score, not guaranteed certainty.")
 
 
 def render_about() -> None:
-    st.subheader("About")
+    st.title("Intelligence with transparency.")
+    st.caption("About SpamSense / Academic research")
     st.write("SMS Spam Detection System — CS-344L Artificial Intelligence Lab, Air University Islamabad, Group 12.")
     st.write("The public corpus is the UCI SMS Spam Collection (dataset 228), by Almeida and Hidalgo, licensed CC BY 4.0: https://doi.org/10.24432/C5CC84.")
     st.write("Training augmentation and evaluation examples are synthetic and AI-assisted; they are not messages collected from phones. Genuine public web messages are holdout-only and require source verification.")
