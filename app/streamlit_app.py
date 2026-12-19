@@ -14,11 +14,15 @@ def get_bundle():
 
 def main():
     st.set_page_config(page_title="SpamSense | SMS intelligence", page_icon="🛡️", layout="wide")
-    theme.apply()
-    stage = st.session_state.setdefault("ff_stage", "splash")
-    if stage != "app":
-        intro.render(stage)
-        return
+    st.session_state.setdefault("ff_light_theme", True)
+    appbar_left, appbar_right = st.columns([5, 1])
+    with appbar_left:
+        st.markdown('<div class="ff-appbar"><span>SpamSense</span><small>SMS intelligence</small></div>', unsafe_allow_html=True)
+    with appbar_right:
+        light_theme = st.toggle("Light mode", value=st.session_state["ff_light_theme"], key="ff_theme_toggle")
+        st.session_state["ff_light_theme"] = light_theme
+    theme.apply(light_theme)
+    st.session_state.setdefault("ff_stage", "app")
     with st.sidebar:
         theme.brand()
         st.markdown('<div class="ff-nav-label">WORKSPACE</div>', unsafe_allow_html=True)
@@ -29,9 +33,6 @@ def main():
                 st.rerun()
         st.divider()
         st.caption("CS-344L · Group 12\n\nEducational AI demonstration")
-        if st.button("View introduction", key="ff_replay"):
-            st.session_state["ff_stage"] = "onboarding"
-            st.rerun()
     if page == "Detector":
         detector.render(get_bundle, explain_message)
     elif page == "Model insights":
