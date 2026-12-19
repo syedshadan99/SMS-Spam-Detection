@@ -1,0 +1,49 @@
+:root{--canvas:#141B10;--surface:#222C1A;--olive:#2F3A1D;--lime:#CFFF74;--text:#F5F7EF;--muted:#B0BDA3;--border:#46543A;--ham:#86E8B1;--spam:#FF8B83}
+.stApp{background:radial-gradient(ellipse at 90% 0%,#2F3A1D 0%,#141B10 45%);color:var(--text)}
+[data-testid="stHeader"]{background:transparent}[data-testid="stSidebar"]{background:#222C1A;border-right:1px solid #46543A}[data-testid="stSidebar"] *{color:var(--text)}
+[data-testid="stMainBlockContainer"]{max-width:1320px;padding-top:3rem;padding-bottom:4rem}
+.stApp h1,.stApp h2,.stApp h3,.stApp p,.stApp label{color:var(--text)}.stApp [data-testid="stCaptionContainer"] p{color:var(--muted)}
+.stApp h1{font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.055em;line-height:1.05}.stApp h2{letter-spacing:-.035em}
+.stButton button{border-radius:12px;border:1px solid #81916F;background:#222C1A;color:var(--text);min-height:44px;transition:background .2s,transform .2s}.stButton button p{color:inherit}.stButton button:hover{border-color:var(--lime);transform:translateY(-1px)}.stButton button[kind="primary"]{background:var(--lime);color:var(--olive);border-color:var(--lime);font-weight:700}.stButton button[kind="primary"] p{color:var(--olive)}
+.stApp button:focus-visible,.stApp textarea:focus-visible{outline:2px solid var(--lime);outline-offset:3px}.stTextArea textarea{background:#141B10;color:var(--text);border:1px solid #81916F;border-radius:12px;line-height:1.6}.stTextArea textarea::placeholder{color:var(--muted)}
+[data-testid="stVerticalBlockBorderWrapper"]{border-color:#46543A;border-radius:20px;background:rgba(34,44,26,.55)}
+.ff-eyebrow{font-size:.72rem;letter-spacing:.18em;color:var(--lime);font-weight:800;text-transform:uppercase;margin:0 0 .65rem}.ff-brand{display:flex;align-items:center;gap:12px;margin:12px 0 28px;font-size:1.35rem;font-weight:850;letter-spacing:-.04em}.ff-brand img{width:44px}.ff-card{padding:22px;border:1px solid var(--border);border-radius:20px;background:var(--surface);margin:8px 0}.ff-card p{color:var(--muted);margin:.5rem 0}.ff-score{text-align:center;padding:12px}.ff-score svg{width:min(100%,260px);display:block;margin:auto}.ff-evidence{margin:14px 0}.ff-evidence .track{height:8px;border-radius:8px;background:#46543A;overflow:hidden}.ff-evidence .fill{height:100%;border-radius:8px;animation:ff-grow .6s ease-out;transform-origin:left}.ff-token{display:flex;justify-content:space-between;gap:10px;overflow-wrap:anywhere;margin-bottom:6px}.ff-token code{color:var(--text)}@keyframes ff-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:700px){[data-testid="stMainBlockContainer"]{padding:2rem 1rem}.ff-card{padding:15px}}@media(prefers-reduced-motion:reduce){.stButton button,.ff-evidence .fill{animation:none;transition:none;transform:none}}
+
+/* Component-level dark theme; native theme configuration complements canvas widgets. */
+:root{color-scheme:dark;--text:#DCE8C9;--muted:#B8C5A9;--border:#667653}
+.stApp,.stApp [data-testid="stMain"], [data-testid="stSidebar"]{color:var(--text)}
+.stApp a{color:var(--lime)}
+.stApp [data-testid="stCaptionContainer"] p{color:var(--muted)!important}
+[data-testid="stSidebar"]{background:linear-gradient(165deg,#2F3A1D,#141B10);border-right:1px solid var(--border)}
+.ff-nav-label{font-size:.72rem;letter-spacing:.18em;color:var(--muted);font-weight:700;margin:12px 0 4px}
+[data-testid="stSidebar"] .stButton button{width:100%;justify-content:flex-start;padding:12px 16px;border-radius:12px;border:1px solid transparent;background:#222C1A;color:var(--text);text-align:left}
+[data-testid="stSidebar"] .stButton button:hover{background:#364629;border-color:#81916F}
+[data-testid="stSidebar"] .stButton button[kind="primary"]{background:#CFFF74;color:#2F3A1D;border-color:#CFFF74;box-shadow:0 4px 16px #141B1055}
+[data-testid="stSidebar"] .stButton button[kind="primary"] *{color:#2F3A1D!important}
+.stButton button p{white-space:normal!important;overflow-wrap:anywhere;text-overflow:clip!important;line-height:1.4}
+.stButton button{height:auto;min-height:48px}
+.stApp [data-testid="stExpander"] details{background:#222C1A;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.stApp [data-testid="stExpander"] summary{background:#2F3A1D!important;color:var(--text)!important;padding:12px}
+.stApp [data-testid="stExpander"] summary *{color:var(--text)!important}
+.stApp [data-testid="stExpanderDetails"]{background:#222C1A}
+.stApp [data-testid="stAlert"],.stApp [data-testid="stAlert"] [data-baseweb="notification"]{background:#2F3A1D!important;color:var(--text)!important;border-radius:12px}
+.stApp [data-testid="stAlert"]{border:1px solid #81916F;border-left:4px solid #CFFF74}
+.stApp [data-testid="stAlert"] p,.stApp [data-testid="stAlert"] span{color:var(--text)!important}
+.stApp [data-testid="stAlert"] svg{color:#CFFF74}
+.stApp [data-baseweb="select"]>div,.stApp [data-baseweb="input"],.stApp [data-baseweb="textarea"]{background:#222C1A!important;color:var(--text)!important;border-color:#81916F!important;border-radius:12px}
+.stApp [data-baseweb="select"] *{color:var(--text)!important}
+[data-baseweb="popover"],[data-baseweb="menu"],[role="listbox"]{background:#222C1A!important;color:#DCE8C9!important}
+[role="option"]{background:#222C1A!important;color:#DCE8C9!important}
+[role="option"]:hover,[role="option"][aria-selected="true"]{background:#364629!important;color:#CFFF74!important}
+.stApp [data-testid="stProgress"] [role="progressbar"]{background:#46543A}
+.stApp code,.stApp pre{background:#2F3A1D;color:#DCE8C9}
+.stApp hr{border-color:#46543A}
+.ff-table-scroll{overflow:auto;max-height:480px;border:1px solid #667653;border-radius:12px;background:#222C1A;scrollbar-color:#81916F #141B10}
+.ff-table{border-collapse:collapse;width:100%;font-size:.83rem;color:#DCE8C9;white-space:nowrap}
+.ff-table th,.ff-table td{padding:10px 13px;text-align:left;border-bottom:1px solid #46543A;background:#222C1A;color:#DCE8C9}
+.ff-table thead th{position:sticky;top:0;background:#2F3A1D;color:#CFFF74;z-index:1}
+.ff-table tbody tr:nth-child(even) td,.ff-table tbody tr:nth-child(even) th{background:#283321}
+.ff-table tbody tr:hover td,.ff-table tbody tr:hover th{background:#364629}
+.ff-table-scroll:focus-visible{outline:2px solid #CFFF74;outline-offset:2px}
+.stApp [data-testid="stDownloadButton"] button{background:#222C1A;color:var(--text);border:1px solid #81916F;border-radius:12px}
