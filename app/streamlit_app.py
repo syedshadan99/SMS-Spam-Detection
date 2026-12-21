@@ -15,13 +15,15 @@ def get_bundle():
 def main():
     st.set_page_config(page_title="SpamSense | SMS intelligence", page_icon="🛡️", layout="wide")
     st.session_state.setdefault("ff_light_theme", True)
-    appbar_left, appbar_right = st.columns([5, 1])
-    with appbar_left:
-        st.markdown('<div class="ff-appbar"><span>SpamSense</span><small>SMS intelligence</small></div>', unsafe_allow_html=True)
-    with appbar_right:
-        light_theme = st.toggle("Light mode", value=st.session_state["ff_light_theme"], key="ff_theme_toggle")
-        st.session_state["ff_light_theme"] = light_theme
+    light_theme = st.session_state.get("ff_theme_toggle", st.session_state["ff_light_theme"])
     theme.apply(light_theme)
+    with st.container(border=True):
+        appbar_left, appbar_right = st.columns([5, 1])
+        with appbar_left:
+            st.markdown('<div class="ff-appbar"><span>SpamSense</span><small>SMS intelligence</small></div>', unsafe_allow_html=True)
+        with appbar_right:
+            light_theme = st.toggle("Light mode", value=st.session_state["ff_light_theme"], key="ff_theme_toggle")
+            st.session_state["ff_light_theme"] = light_theme
     st.session_state.setdefault("ff_stage", "app")
     with st.sidebar:
         theme.brand()
