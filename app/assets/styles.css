@@ -10,6 +10,8 @@
 .ff-eyebrow{font-size:.72rem;letter-spacing:.18em;color:var(--lime);font-weight:800;text-transform:uppercase;margin:0 0 .65rem}.ff-brand{display:flex;align-items:center;gap:12px;margin:12px 0 28px;font-size:1.35rem;font-weight:850;letter-spacing:-.04em}.ff-brand img{width:44px}.ff-card{padding:22px;border:1px solid var(--border);border-radius:20px;background:var(--surface);margin:8px 0}.ff-card p{color:var(--muted);margin:.5rem 0}.ff-score{text-align:center;padding:12px}.ff-score svg{width:min(100%,260px);display:block;margin:auto}.ff-evidence{margin:14px 0}.ff-evidence .track{height:8px;border-radius:8px;background:#46543A;overflow:hidden}.ff-evidence .fill{height:100%;border-radius:8px;animation:ff-grow .6s ease-out;transform-origin:left}.ff-token{display:flex;justify-content:space-between;gap:10px;overflow-wrap:anywhere;margin-bottom:6px}.ff-token code{color:var(--text)}@keyframes ff-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-width:700px){[data-testid="stMainBlockContainer"]{padding:2rem 1rem}.ff-card{padding:15px}}@media(prefers-reduced-motion:reduce){.stButton button,.ff-evidence .fill{animation:none;transition:none;transform:none}}
 
+[data-testid="stAppDeployButton"]{display:none!important}
+
 /* Component-level dark theme; native theme configuration complements canvas widgets. */
 :root{color-scheme:dark;--text:#DCE8C9;--muted:#B8C5A9;--border:#667653}
 .stApp,.stApp [data-testid="stMain"], [data-testid="stSidebar"]{color:var(--text)}
