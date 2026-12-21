@@ -8,6 +8,9 @@ def render(explanation: dict | None = None) -> None:
     if explanation is None:
         st.info("Analyze a message to see which words pushed the prediction toward spam or ham.")
         return
+    if explanation.get("why_unsupported"):
+        st.info(explanation["why_unsupported"])
+        return
     spam_words = explanation.get("spam_words", [])
     ham_words = explanation.get("ham_words", [])
     if not spam_words and not ham_words:

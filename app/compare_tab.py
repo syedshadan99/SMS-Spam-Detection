@@ -15,6 +15,7 @@ TABLES = {
     "e1_e2_uci_vs_local": ("E1/E2: Local holdout and UCI test (sources identified separately)", {"experiment", "split", "evaluation_source", "params", "fp", "fn"}, "e1_e2_confusion.png"),
     "e6_spammy_words": ("E6: Global token evidence from final training data", {"token", "direction", "score", "training_occurrences"}, "e6_spammy_words.png"),
     "e7_summary": ("E7: Synthetic tricky ham challenge (not real-world data)", {"total_tricky", "incorrectly_predicted_spam", "false_positive_rate"}, None),
+    "distilbert_metrics": ("Bonus: DistilBERT vs Baseline on UCI internal test", {"model", "split", "accuracy", "precision", "recall", "f1", "fp", "fn"}, None),
 }
 
 
