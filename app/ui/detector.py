@@ -22,14 +22,18 @@ def score_card(explanation, metadata):
         st.text(f"{name}: {value}")
 
 
-def render(get_bundle, explain_message):
+def render(get_bundle, explain_message, get_distilbert_bundle=None, explain_distilbert=None):
     heading("01 / Detector", "Analyze a message", "Inspect an SMS and understand the evidence behind the model's decision.")
     st.session_state.setdefault("sms_input", "")
+    model_options = ["Baseline (Naive Bayes)"]
+    if get_distilbert_bundle is not None and explain_distilbert is not None:
+        model_options.append("DistilBERT (Transformer)")
     left, right = st.columns([1.2, 1])
     with left:
         with st.container(border=True):
             st.subheader("Message workspace")
             st.caption("Avoid entering private information. Choose an illustrative sample or type your own message.")
+            selected_model = st.selectbox("Model", model_options, key="ff_model_choice")
             with st.expander("Try an example", expanded=True):
                 for group in (info_panels.SAMPLES[:2], info_panels.SAMPLES[2:4], info_panels.SAMPLES[4:]):
                     cols = st.columns(2)
@@ -46,22 +50,28 @@ def render(get_bundle, explain_message):
                 else:
                     try:
                         with st.spinner("Analyzing message…"):
-                            bundle = get_bundle()
-                            explanation = explain_message(bundle, text)
-                        st.session_state["ff_result"] = (text, explanation, {k: bundle.get(k) for k in ("model_type", "cleaner", "features")})
+                            if selected_model == "DistilBERT (Transformer)":
+                                bundle = get_distilbert_bundle()
+                                explanation = explain_distilbert(bundle, text)
+                                meta = {"model_type": "distilbert", "max_length": bundle.get("max_length", 128), "device": "cpu"}
+                            else:
+                                bundle = get_bundle()
+                                explanation = explain_message(bundle, text)
+                                meta = {k: bundle.get(k) for k in ("model_type", "cleaner", "features")}
+                        st.session_state["ff_result"] = (text, selected_model, explanation, meta)
                     except FileNotFoundError:
                         st.error("The trained model is unavailable. Ask the project maintainer to restore the approved model bundle.")
                     except Exception:
                         st.error("Analysis could not be completed. Ask the project maintainer to check the model and environment.")
     result = st.session_state.get("ff_result")
-    if result and result[0] != text:
+    if result and (result[0] != text or result[1] != selected_model):
         st.session_state.pop("ff_result", None)
         result = None
     with right:
         with st.container(border=True):
             st.subheader("Classification")
             if result:
-                score_card(result[1], result[2])
+                score_card(result[2], result[3])
             else:
                 st.markdown('<div class="ff-score"><svg viewBox="0 0 220 135"><path d="M20 110 A90 90 0 0 1 200 110" stroke="#46543A" stroke-width="14" fill="none" stroke-linecap="round"/><text x="110" y="95" text-anchor="middle" font-size="36" fill="#CFFF74">—</text></svg><h3>Awaiting analysis</h3><p>Your model decision will appear here.</p></div>', unsafe_allow_html=True)
-    why_panel.render(result[1] if result else None)
+    why_panel.render(result[2] if result else None)

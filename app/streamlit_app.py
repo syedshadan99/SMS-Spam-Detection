@@ -2,7 +2,8 @@ import streamlit as st
 import compare_tab
 import info_panels
 from ui import theme, intro, detector
-from spamdetect.config import FINAL_BUNDLE_PATH
+from spamdetect.bonus.distilbert_model import load_distilbert, predict_distilbert
+from spamdetect.config import ARTIFACTS_DIR, FINAL_BUNDLE_PATH, THRESHOLD
 from spamdetect.explain.token_evidence import explain_message
 from spamdetect.models.model_io import load_bundle
 
@@ -10,6 +11,22 @@ from spamdetect.models.model_io import load_bundle
 @st.cache_resource
 def get_bundle():
     return load_bundle(FINAL_BUNDLE_PATH)
+
+
+@st.cache_resource
+def get_distilbert_bundle():
+    return load_distilbert(ARTIFACTS_DIR / "distilbert", device="cpu")
+
+
+def explain_distilbert(bundle, text: str) -> dict:
+    prob = float(predict_distilbert(bundle, [text])[0])
+    return {
+        "label": "spam" if prob >= THRESHOLD else "ham",
+        "spam_probability": prob,
+        "spam_words": [],
+        "ham_words": [],
+        "why_unsupported": "Token-level log-odds evidence is unsupported for DistilBERT (contextual transformer).",
+    }
 
 
 def main():
@@ -36,7 +53,7 @@ def main():
         st.divider()
         st.caption("CS-344L · Group 12\n\nEducational AI demonstration")
     if page == "Detector":
-        detector.render(get_bundle, explain_message)
+        detector.render(get_bundle, explain_message, get_distilbert_bundle, explain_distilbert)
     elif page == "Model insights":
         compare_tab.render()
     elif page == "Safety":
